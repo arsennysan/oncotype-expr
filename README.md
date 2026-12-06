@@ -251,6 +251,23 @@ To test the boundaries of generalisation without any retraining (`src/extra_coho
 
 Explanations in Russian: [`notebooks/08_pcawg_and_ccle.ipynb`](notebooks/08_pcawg_and_ccle.ipynb).
 
+## Tumour purity regression on synthetic mixtures (negative result: shortcut learning)
+
+Can the same TCGA + GTEx mixtures supervise a **tumour purity regressor** (`target = 1 − a`, zero real purity labels in training) to predict real genomic tumour purity on POG570 (`TUMOUR_CONTENT`, `n = 380`) and MET500 (`tc`, `n = 437`)? (`src/purity.py`)
+
+| Model | Val `r` (synthetic) | Val MAE | TCGA vs GTEx AUROC | POG570 Spearman `ρ` (blind) | MET500 Spearman `ρ` (blind) |
+|---|---:|---:|---:|---:|---:|
+| Ridge (`alpha = 1000`) | 0.9978 | 0.018 | 1.0000 | +0.097 | −0.085 |
+| LightGBM regressor | 0.9989 | 0.010 | 1.0000 | −0.162 | −0.125 |
+
+![Blind tumour purity validation on POG570 and MET500](results/figures/purity_blind_validation.png)
+
+![Predicted purity spectrum and top Ridge genes](results/figures/purity_distributions_and_genes.png)
+
+**Why internal validation looks perfect (`r = 0.999`, `AUROC = 1.000`) while blind external evaluation collapses to zero:** inspecting the top Ridge weights immediately exposes the shortcut. Instead of proliferation or stromal genes, the top weights are **pseudogenes, ribosomal genes, and read-through transcripts** (`TMED10P1`, `FOXO3B`, `PIPSL`, `EEF1A1P9`, `RPL21`/`RPL39`, `NME1-NME2`) whose quantification differs between TCGA EB++ and GTEx Toil RSEM even after quantile normalisation. Because the regression target `1 − a` is 100% confounded with "share of TCGA pipeline vs GTEx pipeline", the regressor memorises the study batch effect. By contrast, in our 32-class tissue-of-origin classifier (stages 8–10), the TCGA-vs-GTEx batch shift is orthogonal to the 32 cancer-type labels, so mixture augmentation works there while failing as purity supervision.
+
+Explanations in Russian: [`notebooks/09_purity_shortcut_trap.ipynb`](notebooks/09_purity_shortcut_trap.ipynb).
+
 ## A data trap: platform-dependent missing genes
 
 The first version dropped every gene with any missing value and lost about 4,000 genes, including well-known markers. A closer look showed two different groups:
@@ -295,6 +312,7 @@ python -m src.mixtures          # tumour/normal mixture augmentation
 python -m src.tune_mixtures     # validation tuning, LightGBM, and POG570 (~34 MB download)
 python -m src.ensemble          # LogReg + LightGBM ensemble, calibration, and abstention
 python -m src.extra_cohorts     # PCAWG non-TCGA and CCLE cell lines (~1.2 GB download)
+python -m src.purity            # tumour purity shortcut-learning check (negative result)
 python -m pytest -q tests
 streamlit run app.py            # interactive local demo app
 ```
@@ -346,6 +364,7 @@ src/mixtures.py     training on tumour/normal mixtures, synthetic check, paired 
 src/tune_mixtures.py validation tuning of mixtures, LightGBM comparison, blind POG570 cohort
 src/ensemble.py     LogReg + LightGBM ensemble, temperature scaling, selective prediction
 src/extra_cohorts.py external validation on PCAWG non-TCGA and CCLE cell lines
+src/purity.py       tumour purity regression on synthetic mixtures (negative result)
 src/predict.py      one tumour: true type, top-3 guesses, genes behind the answer
 app.py              interactive Streamlit demo (explore TCGA tumours, upload CSV/TSV, benchmarks)
 notebooks/          exploration with explanations
