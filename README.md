@@ -7,7 +7,7 @@
 
 About 3–5% of cancer patients present with metastases whose primary site cannot be found ("cancer of unknown primary"). Gene-expression classifiers are one way to suggest the tissue of origin. This project builds such a classifier on public TCGA data and focuses on doing it honestly: no information from the test set leaks into training, the metrics hold up under class imbalance, and the errors are explained biologically.
 
-> **Status:** stages 0–8 done: data, exploration, models, SHAP interpretation, robustness checks, external validation on two independent cohorts, and two pre-registered experiments on metastases: a normal-tissue background class (negative) and tumour/normal mixture augmentation (positive). See [Roadmap](#roadmap).
+> **Status:** stages 0–9 done: data, exploration, models, SHAP interpretation, robustness checks, external validation on independent cohorts (CPTAC-3, MET500, and blind replication on POG570), normal-tissue background experiment (negative), and validation-tuned tumour/normal mixture augmentation for both Logistic Regression and LightGBM (positive). See [Roadmap](#roadmap).
 
 **Highlights**
 
@@ -17,7 +17,7 @@ About 3–5% of cancer patients present with metastases whose primary site canno
 - **50 genes** give over 90% of the full performance; 500 genes match it.
 - **Independent cohorts**, no retraining: 90.8% accuracy (top-3 99.3%) on CPTAC-3 primary tumours from other hospitals; 65.7% (top-3 81%) on MET500 metastases, where the main failure is reading the organ the biopsy came from.
 - Adding GTEx normal tissues as background classes does **not** fix that (MET500 66.4% → 62.9%), and the notebook explains why (in a multinomial model, the LIHC-vs-BRCA comparison ignores the background class).
-- **Training on tumour + normal-tissue mixtures does help:** MET500 66.4% → 69.6% (paired McNemar p = 0.049), liver metastases called liver cancer 41 → 16, primary-tumour accuracy unchanged.
+- **Training on tumour + normal-tissue mixtures helps on both metastasis cohorts and both model families:** on a brand-new blind metastasis cohort (**POG570**, BC Cancer, 380 metastases), validation-tuned mixtures lift Logistic Regression from **61.3% → 77.6%** (liver metastases 44.1% → 74.9%, liver mets called LIHC 89 → 24, exact McNemar p = 6.4·10⁻¹⁴) and lift LightGBM from **63.2% → 74.5%** (p = 1.8·10⁻⁸), while LightGBM + tuned mixtures also achieves the best scores on **MET500** (**71.6%**, top-3 83.3%, p = 0.0003 vs baseline) and **CPTAC-3** (**95.9%**, up from 89.4%).
 - Found and fixed a data trap: ~3,000 genes are missing only in certain sequencing batches, so imputing them would let the model recognise the batch instead of the tumour.
 
 ## Results
@@ -173,6 +173,37 @@ At 60% normal tissue the usual model drops to 62% while the mixture model keeps 
 
 Explanations in Russian: [`notebooks/05_mixture_augmentation.ipynb`](notebooks/05_mixture_augmentation.ipynb).
 
+## Tuning mixtures on validation, LightGBM, and blind replication on POG570
+
+Three follow-up questions remained after stage 8 (`src/tune_mixtures.py`): (1) can we tune the mixing recipe honestly on validation data alone, (2) do non-linear trees (LightGBM) benefit from mixtures even more than a linear model, and (3) does the gain replicate on a **completely unseen metastasis cohort**?
+
+**1. Validation-only tuning (zero test or external data).** We constructed a held-out validation benchmark by blending TCGA validation tumours with held-out GTEx donors at normal shares 20%, 40%, 60% and 75%, then quantile-normalising each mixture to the TCGA reference profile (matching what external biopsies undergo). Pre-registered selection rule: highest mean macro-F1 on normalised validation mixtures while keeping clean validation macro-F1 within 0.005 of baseline.
+
+![Validation mixture tuning](results/figures/tune_validation_grid.png)
+
+- **Re-normalising training mixtures helps every time:** blending in linear space compresses tails and removes zeros, whereas real biopsies are quantile-normalised after mixing. Re-applying quantile normalisation to training mixtures improved validation mixture macro-F1 by +0.015–0.020 across every configuration and slightly improved clean validation macro-F1 as well.
+- **Validation winner:** normal share `a ~ U(0.1, 0.85)`, `3` mixed copies per tumour, re-normalised, `C = 0.01` (validation mixture macro-F1 **0.667 → 0.925**, clean validation macro-F1 0.939 → 0.937).
+
+**2. Blind evaluation on POG570 + comparison with LightGBM.** Once locked on validation, five models were scored once across all cohorts, including **POG570** (Pleasance et al., *Nature Cancer* 2020; BC Cancer — 380 metastatic tumours across 22 cohorts with clean TCGA counterparts, 179 liver biopsies, never touched in stages 0–8):
+
+| Model | TCGA test | TCGA mets (n=394) | CPTAC-3 (n=1,266) | MET500 (n=437) | POG570 (n=380, blind) | POG570 liver acc | POG570 liver → LIHC |
+|---|---|---|---|---|---|---|---|
+| LogReg (tumours only) | 0.970 | 0.924 | 0.908 | 0.664 | 0.613 | 0.441 | 89 |
+| LogReg (+ default mix, stage 8) | 0.970 | 0.952 | 0.907 | 0.696 | 0.753 | 0.709 | 27 |
+| **LogReg (+ tuned mix)** | **0.970** | **0.962** | 0.918 | 0.680 | **0.776** | **0.749** | **24** |
+| LightGBM (tumours only) | 0.959 | 0.931 | 0.894 | 0.661 | 0.632 | 0.486 | 70 |
+| **LightGBM (+ tuned mix)** | 0.965 | 0.921 | **0.959** | **0.716** | 0.745 | 0.654 | 42 |
+
+![Primary tumours vs independent metastases comparison](results/figures/external_metastases_comparison.png)
+
+![POG570 by biopsy site and real tumour purity](results/figures/pog570_by_site_and_purity.png)
+
+- **Strong blind replication on POG570:** tuned mixtures raise Logistic Regression from **61.3% → 77.6%** (+16.3 pp, exact McNemar p = 6.4·10⁻¹⁴; 69 vs 7 disagreements), lifting liver metastases from 44.1% to 74.9% and cutting false `LIHC` calls nearly 4-fold (89 → 24). Across real genomic tumour purity bins (`TUMOUR_CONTENT`), the gain is largest at low-to-medium purity (≤40%: 43.3% → 63.3%; 41–60%: 59.3% → 76.0%; 61–80%: 62.6% → 84.3%), directly mirroring the synthetic validation curve.
+- **LightGBM shines with mixture augmentation:** on pure tumours, LightGBM trails Logistic Regression everywhere; with tuned mixtures, it jumps across **every** external cohort — **CPTAC-3 89.4% → 95.9%**, **MET500 66.1% → 71.6%** (p = 0.0003, best overall on MET500), and **POG570 63.2% → 74.5%** (p = 1.8·10⁻⁸).
+- **Honest trade-off between linear and tree models:** on MET500, `LightGBM + tuned mix` beats `LogReg + tuned mix` (71.6% vs 68.0%, p = 0.040; tuning LogReg from stage 8's default slightly dipped on MET500 from 69.6% to 68.0%, p = 0.265). On POG570—where nearly half of biopsies come from the liver—`LogReg + tuned mix` edges out `LightGBM + tuned mix` (77.6% vs 74.5%, p = 0.073; liver accuracy 74.9% vs 65.4%). Neither model dominates every site, and both rely on mixture augmentation to survive low-purity metastases.
+
+Explanations in Russian: [`notebooks/06_mixture_tuning_and_pog570.ipynb`](notebooks/06_mixture_tuning_and_pog570.ipynb).
+
 ## A data trap: platform-dependent missing genes
 
 The first version dropped every gene with any missing value and lost about 4,000 genes, including well-known markers. A closer look showed two different groups:
@@ -195,7 +226,7 @@ The first version dropped every gene with any missing value and lost about 4,000
 - 9,676 primary solid tumours from 32 cancer types; 17,456 genes after filtering.
 - 394 metastases are kept aside for the robustness test.
 - Normal tissues: [GTEx](https://gtexportal.org/) via the UCSC Toil Xena hub (RSEM normalised counts).
-- External cohorts: [CPTAC-3](https://proteomics.cancer.gov/programs/cptac) (via the GDC Xena hub) and [MET500](https://met500.path.med.umich.edu/) (via the UCSC public Xena hub).
+- External cohorts: [CPTAC-3](https://proteomics.cancer.gov/programs/cptac) (via the GDC Xena hub), [MET500](https://met500.path.med.umich.edu/) (via the UCSC public Xena hub), and [POG570](https://www.bcgsc.ca/downloads/POG570/) (BC Cancer Personalized OncoGenomics; Pleasance et al., *Nature Cancer* 2020).
 - Acute myeloid leukaemia (LAML) is not included: it is a blood cancer with no solid primary tumour sample.
 
 Data is downloaded by a script and never committed.
@@ -214,6 +245,7 @@ python -m src.robustness        # metastases, unseen sites, gene budget (~15 min
 python -m src.external          # CPTAC-3 and MET500 (downloads ~950 MB)
 python -m src.background        # GTEx background-class experiment (downloads ~670 MB)
 python -m src.mixtures          # tumour/normal mixture augmentation
+python -m src.tune_mixtures     # validation tuning, LightGBM, and POG570 (~34 MB download)
 python -m pytest -q tests
 ```
 
@@ -261,6 +293,7 @@ src/robustness.py   metastases, unseen collection sites, gene budget
 src/external.py     independent cohorts: gene-id mapping, per-sample quantile normalisation
 src/background.py   GTEx normal tissues as background classes, compared on all cohorts
 src/mixtures.py     training on tumour/normal mixtures, synthetic check, paired test on MET500
+src/tune_mixtures.py validation tuning of mixtures, LightGBM comparison, blind POG570 cohort
 src/predict.py      one tumour: true type, top-3 guesses, genes behind the answer
 notebooks/          exploration with explanations
 results/            metrics.json, per-class report, figures
@@ -278,7 +311,7 @@ tests/              unit tests on synthetic data, run by GitHub Actions
 - [x] External validation on independent data (CPTAC-3, MET500)
 - [x] Normal-tissue background class (did not help on metastases)
 - [x] Tumour + normal-tissue mixture augmentation (MET500 +3 points, p = 0.049)
-- [ ] Tune the mixing on validation data; try it with LightGBM and other metastasis cohorts
+- [x] Tune the mixing on validation data; try it with LightGBM and other metastasis cohorts (POG570: LogReg 61.3% → 77.6%, p = 6.4·10⁻¹⁴; LightGBM MET500 71.6%, CPTAC-3 95.9%)
 - [ ] Small demo app
 
 ## Limitations
@@ -287,7 +320,9 @@ This is a learning and research project, **not a diagnostic tool**. TCGA tumours
 
 ## Credits
 
-Built with the help of [Claude Code](https://claude.com/claude-code).
+Built with the help of [Claude Code](https://claude.com/claude-code) and Antigravity.
+
+The POG570 validation results are based on data generated by the BC Cancer Personalized OncoGenomics (POG) program (Pleasance et al., *Nature Cancer* 2020, [doi:10.1038/s43018-020-0050-6](https://doi.org/10.1038/s43018-020-0050-6)), supported by the BC Cancer Foundation, Genome British Columbia (project B20POG), Genome Canada, Canada Foundation for Innovation, and the BC Knowledge Development Fund, and maintained by the BC Cancer Genome Sciences Centre.
 
 ## License
 

@@ -1,0 +1,1800 @@
+{
+  "design": {
+    "val_fractions": [
+      0.2,
+      0.4,
+      0.6,
+      0.75
+    ],
+    "val_mixtures_normalised": true,
+    "max_clean_drop": 0.005,
+    "chosen_config": {
+      "name": "u=0.85_c=3_rn_C=0.01",
+      "low": 0.1,
+      "high": 0.85,
+      "copies": 3,
+      "renorm": true,
+      "C": 0.01
+    }
+  },
+  "validation": {
+    "logreg_tumours_only": {
+      "clean_macro_f1": 0.9388079564615344,
+      "clean_accuracy": 0.9559228650137741,
+      "mix_mean_macro_f1": 0.6671489633822933,
+      "mix_mean_accuracy": 0.6949035812672176,
+      "by_fraction": {
+        "0.2": {
+          "macro_f1": 0.8943710937049989,
+          "accuracy": 0.9111570247933884
+        },
+        "0.4": {
+          "macro_f1": 0.7899615654758065,
+          "accuracy": 0.8119834710743802
+        },
+        "0.6": {
+          "macro_f1": 0.6073918103436642,
+          "accuracy": 0.6336088154269972
+        },
+        "0.75": {
+          "macro_f1": 0.3768713840047039,
+          "accuracy": 0.4228650137741047
+        }
+      }
+    },
+    "logreg_grid": [
+      {
+        "name": "u=0.60_c=1_raw_C=0.1",
+        "low": 0.1,
+        "high": 0.6,
+        "copies": 1,
+        "renorm": false,
+        "C": 0.1,
+        "val": {
+          "clean_macro_f1": 0.9361806091420902,
+          "clean_accuracy": 0.9559228650137741,
+          "mix_mean_macro_f1": 0.8877500962055883,
+          "mix_mean_accuracy": 0.9232093663911846,
+          "by_fraction": {
+            "0.2": {
+              "macro_f1": 0.9184500128095621,
+              "accuracy": 0.946969696969697
+            },
+            "0.4": {
+              "macro_f1": 0.900900414223624,
+              "accuracy": 0.9373278236914601
+            },
+            "0.6": {
+              "macro_f1": 0.8867963454721799,
+              "accuracy": 0.9256198347107438
+            },
+            "0.75": {
+              "macro_f1": 0.8448536123169874,
+              "accuracy": 0.8829201101928374
+            }
+          }
+        }
+      },
+      {
+        "name": "u=0.60_c=1_rn_C=0.1",
+        "low": 0.1,
+        "high": 0.6,
+        "copies": 1,
+        "renorm": true,
+        "C": 0.1,
+        "val": {
+          "clean_macro_f1": 0.9399371605358888,
+          "clean_accuracy": 0.9579889807162535,
+          "mix_mean_macro_f1": 0.9028158424766446,
+          "mix_mean_accuracy": 0.9304407713498623,
+          "by_fraction": {
+            "0.2": {
+              "macro_f1": 0.9222021755639431,
+              "accuracy": 0.946969696969697
+            },
+            "0.4": {
+              "macro_f1": 0.9142073266948147,
+              "accuracy": 0.9442148760330579
+            },
+            "0.6": {
+              "macro_f1": 0.8999876757556389,
+              "accuracy": 0.9297520661157025
+            },
+            "0.75": {
+              "macro_f1": 0.8748661918921818,
+              "accuracy": 0.9008264462809917
+            }
+          }
+        }
+      },
+      {
+        "name": "u=0.60_c=2_raw_C=0.1",
+        "low": 0.1,
+        "high": 0.6,
+        "copies": 2,
+        "renorm": false,
+        "C": 0.1,
+        "val": {
+          "clean_macro_f1": 0.9363813786128783,
+          "clean_accuracy": 0.9566115702479339,
+          "mix_mean_macro_f1": 0.8962139879824491,
+          "mix_mean_accuracy": 0.9295798898071626,
+          "by_fraction": {
+            "0.2": {
+              "macro_f1": 0.9261639286212515,
+              "accuracy": 0.949724517906336
+            },
+            "0.4": {
+              "macro_f1": 0.9050541291432546,
+              "accuracy": 0.940771349862259
+            },
+            "0.6": {
+              "macro_f1": 0.8907722218862424,
+              "accuracy": 0.9276859504132231
+            },
+            "0.75": {
+              "macro_f1": 0.862865672279048,
+              "accuracy": 0.900137741046832
+            }
+          }
+        }
+      },
+      {
+        "name": "u=0.60_c=2_rn_C=0.1",
+        "low": 0.1,
+        "high": 0.6,
+        "copies": 2,
+        "renorm": true,
+        "C": 0.1,
+        "val": {
+          "clean_macro_f1": 0.9404279777324892,
+          "clean_accuracy": 0.9579889807162535,
+          "mix_mean_macro_f1": 0.9166793678030452,
+          "mix_mean_accuracy": 0.9390495867768596,
+          "by_fraction": {
+            "0.2": {
+              "macro_f1": 0.9376620147324893,
+              "accuracy": 0.9538567493112947
+            },
+            "0.4": {
+              "macro_f1": 0.924707032731164,
+              "accuracy": 0.9455922865013774
+            },
+            "0.6": {
+              "macro_f1": 0.9090122865010648,
+              "accuracy": 0.9366391184573003
+            },
+            "0.75": {
+              "macro_f1": 0.8953361372474629,
+              "accuracy": 0.9201101928374655
+            }
+          }
+        }
+      },
+      {
+        "name": "u=0.75_c=1_raw_C=0.1",
+        "low": 0.1,
+        "high": 0.75,
+        "copies": 1,
+        "renorm": false,
+        "C": 0.1,
+        "val": {
+          "clean_macro_f1": 0.9367511404693902,
+          "clean_accuracy": 0.9552341597796143,
+          "mix_mean_macro_f1": 0.8931716546203766,
+          "mix_mean_accuracy": 0.9302685950413223,
+          "by_fraction": {
+            "0.2": {
+              "macro_f1": 0.916081301358092,
+              "accuracy": 0.9462809917355371
+            },
+            "0.4": {
+              "macro_f1": 0.9042262026110035,
+              "accuracy": 0.9400826446280992
+            },
+            "0.6": {
+              "macro_f1": 0.8915086594481272,
+              "accuracy": 0.9297520661157025
+            },
+            "0.75": {
+              "macro_f1": 0.8608704550642838,
+              "accuracy": 0.9049586776859504
+            }
+          }
+        }
+      },
+      {
+        "name": "u=0.75_c=1_rn_C=0.1",
+        "low": 0.1,
+        "high": 0.75,
+        "copies": 1,
+        "renorm": true,
+        "C": 0.1,
+        "val": {
+          "clean_macro_f1": 0.9405798425444134,
+          "clean_accuracy": 0.9579889807162535,
+          "mix_mean_macro_f1": 0.90749903531065,
+          "mix_mean_accuracy": 0.9344008264462811,
+          "by_fraction": {
+            "0.2": {
+              "macro_f1": 0.9291164938658464,
+              "accuracy": 0.9483471074380165
+            },
+            "0.4": {
+              "macro_f1": 0.9176050618943715,
+              "accuracy": 0.9442148760330579
+            },
+            "0.6": {
+              "macro_f1": 0.9025497776608317,
+              "accuracy": 0.9331955922865014
+            },
+            "0.75": {
+              "macro_f1": 0.8807248078215504,
+              "accuracy": 0.9118457300275482
+            }
+          }
+        }
+      },
+      {
+        "name": "u=0.75_c=2_raw_C=0.1",
+        "low": 0.1,
+        "high": 0.75,
+        "copies": 2,
+        "renorm": false,
+        "C": 0.1,
+        "val": {
+          "clean_macro_f1": 0.9369881531227598,
+          "clean_accuracy": 0.9573002754820936,
+          "mix_mean_macro_f1": 0.898876703156638,
+          "mix_mean_accuracy": 0.9344008264462811,
+          "by_fraction": {
+            "0.2": {
+              "macro_f1": 0.9272880368905506,
+              "accuracy": 0.9490358126721763
+            },
+            "0.4": {
+              "macro_f1": 0.9021447558641085,
+              "accuracy": 0.9393939393939394
+            },
+            "0.6": {
+              "macro_f1": 0.8905932038476924,
+              "accuracy": 0.9318181818181818
+            },
+            "0.75": {
+              "macro_f1": 0.8754808160242005,
+              "accuracy": 0.9173553719008265
+            }
+          }
+        }
+      },
+      {
+        "name": "u=0.75_c=2_rn_C=0.1",
+        "low": 0.1,
+        "high": 0.75,
+        "copies": 2,
+        "renorm": true,
+        "C": 0.1,
+        "val": {
+          "clean_macro_f1": 0.9408318658388184,
+          "clean_accuracy": 0.9566115702479339,
+          "mix_mean_macro_f1": 0.9151101780566065,
+          "mix_mean_accuracy": 0.9412878787878788,
+          "by_fraction": {
+            "0.2": {
+              "macro_f1": 0.9374602682632034,
+              "accuracy": 0.9545454545454546
+            },
+            "0.4": {
+              "macro_f1": 0.926248366731484,
+              "accuracy": 0.9483471074380165
+            },
+            "0.6": {
+              "macro_f1": 0.906625429367206,
+              "accuracy": 0.9373278236914601
+            },
+            "0.75": {
+              "macro_f1": 0.8901066478645325,
+              "accuracy": 0.9249311294765841
+            }
+          }
+        }
+      },
+      {
+        "name": "u=0.85_c=1_raw_C=0.1",
+        "low": 0.1,
+        "high": 0.85,
+        "copies": 1,
+        "renorm": false,
+        "C": 0.1,
+        "val": {
+          "clean_macro_f1": 0.9367228014075164,
+          "clean_accuracy": 0.9552341597796143,
+          "mix_mean_macro_f1": 0.8978444872720931,
+          "mix_mean_accuracy": 0.9333677685950412,
+          "by_fraction": {
+            "0.2": {
+              "macro_f1": 0.9139428734777397,
+              "accuracy": 0.9442148760330579
+            },
+            "0.4": {
+              "macro_f1": 0.9013125428356035,
+              "accuracy": 0.9380165289256198
+            },
+            "0.6": {
+              "macro_f1": 0.896026244957808,
+              "accuracy": 0.9338842975206612
+            },
+            "0.75": {
+              "macro_f1": 0.8800962878172212,
+              "accuracy": 0.9173553719008265
+            }
+          }
+        }
+      },
+      {
+        "name": "u=0.85_c=1_rn_C=0.1",
+        "low": 0.1,
+        "high": 0.85,
+        "copies": 1,
+        "renorm": true,
+        "C": 0.1,
+        "val": {
+          "clean_macro_f1": 0.9386596593815761,
+          "clean_accuracy": 0.9566115702479339,
+          "mix_mean_macro_f1": 0.914477776302502,
+          "mix_mean_accuracy": 0.9400826446280992,
+          "by_fraction": {
+            "0.2": {
+              "macro_f1": 0.9304862966986349,
+              "accuracy": 0.949724517906336
+            },
+            "0.4": {
+              "macro_f1": 0.9190087556225477,
+              "accuracy": 0.9449035812672176
+            },
+            "0.6": {
+              "macro_f1": 0.9116692624502627,
+              "accuracy": 0.9387052341597796
+            },
+            "0.75": {
+              "macro_f1": 0.8967467904385629,
+              "accuracy": 0.9269972451790633
+            }
+          }
+        }
+      },
+      {
+        "name": "u=0.85_c=2_raw_C=0.1",
+        "low": 0.1,
+        "high": 0.85,
+        "copies": 2,
+        "renorm": false,
+        "C": 0.1,
+        "val": {
+          "clean_macro_f1": 0.9361634452810668,
+          "clean_accuracy": 0.9552341597796143,
+          "mix_mean_macro_f1": 0.9024238212520013,
+          "mix_mean_accuracy": 0.9356060606060606,
+          "by_fraction": {
+            "0.2": {
+              "macro_f1": 0.9308865550362747,
+              "accuracy": 0.949724517906336
+            },
+            "0.4": {
+              "macro_f1": 0.9087619652882928,
+              "accuracy": 0.9421487603305785
+            },
+            "0.6": {
+              "macro_f1": 0.891286388419243,
+              "accuracy": 0.931129476584022
+            },
+            "0.75": {
+              "macro_f1": 0.8787603762641946,
+              "accuracy": 0.9194214876033058
+            }
+          }
+        }
+      },
+      {
+        "name": "u=0.85_c=2_rn_C=0.1",
+        "low": 0.1,
+        "high": 0.85,
+        "copies": 2,
+        "renorm": true,
+        "C": 0.1,
+        "val": {
+          "clean_macro_f1": 0.9383459686477645,
+          "clean_accuracy": 0.9559228650137741,
+          "mix_mean_macro_f1": 0.9221940441385872,
+          "mix_mean_accuracy": 0.9433539944903581,
+          "by_fraction": {
+            "0.2": {
+              "macro_f1": 0.9378180791983874,
+              "accuracy": 0.9545454545454546
+            },
+            "0.4": {
+              "macro_f1": 0.9268078284343362,
+              "accuracy": 0.9476584022038568
+            },
+            "0.6": {
+              "macro_f1": 0.9200456728157675,
+              "accuracy": 0.9414600550964187
+            },
+            "0.75": {
+              "macro_f1": 0.9041045961058576,
+              "accuracy": 0.9297520661157025
+            }
+          }
+        }
+      },
+      {
+        "name": "u=0.85_c=3_rn_C=0.1",
+        "low": 0.1,
+        "high": 0.85,
+        "copies": 3,
+        "renorm": true,
+        "C": 0.1,
+        "val": {
+          "clean_macro_f1": 0.9378494177311869,
+          "clean_accuracy": 0.9552341597796143,
+          "mix_mean_macro_f1": 0.9239045877303139,
+          "mix_mean_accuracy": 0.947141873278237,
+          "by_fraction": {
+            "0.2": {
+              "macro_f1": 0.9344459959248501,
+              "accuracy": 0.9524793388429752
+            },
+            "0.4": {
+              "macro_f1": 0.9251981194100796,
+              "accuracy": 0.9490358126721763
+            },
+            "0.6": {
+              "macro_f1": 0.9223105510505584,
+              "accuracy": 0.946969696969697
+            },
+            "0.75": {
+              "macro_f1": 0.9136636845357679,
+              "accuracy": 0.9400826446280992
+            }
+          }
+        }
+      },
+      {
+        "name": "u=0.85_c=3_rn_C=0.01",
+        "low": 0.1,
+        "high": 0.85,
+        "copies": 3,
+        "renorm": true,
+        "C": 0.01,
+        "val": {
+          "clean_macro_f1": 0.9373256013594062,
+          "clean_accuracy": 0.9538567493112947,
+          "mix_mean_macro_f1": 0.9250381344247389,
+          "mix_mean_accuracy": 0.9459366391184573,
+          "by_fraction": {
+            "0.2": {
+              "macro_f1": 0.9335390849602888,
+              "accuracy": 0.9511019283746557
+            },
+            "0.4": {
+              "macro_f1": 0.9256913638341893,
+              "accuracy": 0.946969696969697
+            },
+            "0.6": {
+              "macro_f1": 0.9229466586838213,
+              "accuracy": 0.9455922865013774
+            },
+            "0.75": {
+              "macro_f1": 0.9179754302206564,
+              "accuracy": 0.9400826446280992
+            }
+          }
+        }
+      },
+      {
+        "name": "u=0.85_c=3_rn_C=1.0",
+        "low": 0.1,
+        "high": 0.85,
+        "copies": 3,
+        "renorm": true,
+        "C": 1.0,
+        "val": {
+          "clean_macro_f1": 0.9389451441125589,
+          "clean_accuracy": 0.9579889807162535,
+          "mix_mean_macro_f1": 0.9198825397174002,
+          "mix_mean_accuracy": 0.9449035812672176,
+          "by_fraction": {
+            "0.2": {
+              "macro_f1": 0.9287501547891738,
+              "accuracy": 0.9490358126721763
+            },
+            "0.4": {
+              "macro_f1": 0.9223907702021489,
+              "accuracy": 0.946969696969697
+            },
+            "0.6": {
+              "macro_f1": 0.9173830341353162,
+              "accuracy": 0.9455922865013774
+            },
+            "0.75": {
+              "macro_f1": 0.9110061997429622,
+              "accuracy": 0.9380165289256198
+            }
+          }
+        }
+      }
+    ],
+    "lgbm_tumours_only": {
+      "clean_macro_f1": 0.9161996744788019,
+      "clean_accuracy": 0.9442148760330579,
+      "mix_mean_macro_f1": 0.6779682903939077,
+      "mix_mean_accuracy": 0.7341597796143251,
+      "by_fraction": {
+        "0.2": {
+          "macro_f1": 0.8243465643923895,
+          "accuracy": 0.8650137741046832
+        },
+        "0.4": {
+          "macro_f1": 0.7427305002428602,
+          "accuracy": 0.7940771349862259
+        },
+        "0.6": {
+          "macro_f1": 0.6502509325417938,
+          "accuracy": 0.7066115702479339
+        },
+        "0.75": {
+          "macro_f1": 0.4945451643985873,
+          "accuracy": 0.5709366391184573
+        }
+      }
+    },
+    "lgbm_tuned_mix": {
+      "clean_macro_f1": 0.9295175567178895,
+      "clean_accuracy": 0.9524793388429752,
+      "mix_mean_macro_f1": 0.9103585516092358,
+      "mix_mean_accuracy": 0.9369834710743801,
+      "by_fraction": {
+        "0.2": {
+          "macro_f1": 0.9164478439875756,
+          "accuracy": 0.9428374655647382
+        },
+        "0.4": {
+          "macro_f1": 0.9143505691079523,
+          "accuracy": 0.940771349862259
+        },
+        "0.6": {
+          "macro_f1": 0.9095429142909243,
+          "accuracy": 0.9352617079889807
+        },
+        "0.75": {
+          "macro_f1": 0.9010928790504911,
+          "accuracy": 0.9290633608815427
+        }
+      }
+    }
+  },
+  "pog570_info": {
+    "n_samples": 380,
+    "shared_genes_present": 14892,
+    "shared_genes_total": 15629,
+    "cohorts": 22,
+    "liver_biopsies": 179
+  },
+  "models": {
+    "logreg_tumours_only": {
+      "tcga_test": {
+        "macro_f1": 0.9570841556673764,
+        "balanced_accuracy": 0.9604530824324253,
+        "accuracy": 0.9703856749311295,
+        "top3_accuracy": 0.9972451790633609
+      },
+      "cptac3": {
+        "n": 1266,
+        "accuracy": 0.9083728278041074,
+        "top3_accuracy": 0.9928909952606635
+      },
+      "met500": {
+        "n": 437,
+        "accuracy": 0.6636155606407322,
+        "top3_accuracy": 0.816933638443936
+      },
+      "met500_by_biopsy_site": [
+        {
+          "biopsy_tissue": "bone_marrow",
+          "accuracy": 0.773,
+          "n": 44
+        },
+        {
+          "biopsy_tissue": "liver",
+          "accuracy": 0.455,
+          "n": 123
+        },
+        {
+          "biopsy_tissue": "lung",
+          "accuracy": 0.571,
+          "n": 35
+        },
+        {
+          "biopsy_tissue": "lymph_node",
+          "accuracy": 0.802,
+          "n": 101
+        },
+        {
+          "biopsy_tissue": "skin",
+          "accuracy": 0.75,
+          "n": 20
+        },
+        {
+          "biopsy_tissue": "soft_tissue",
+          "accuracy": 0.753,
+          "n": 81
+        }
+      ],
+      "met500_liver_called_LIHC": 41,
+      "tcga_metastases": {
+        "n": 394,
+        "accuracy": 0.9238578680203046,
+        "top3_accuracy": 0.9822335025380711,
+        "melanoma_accuracy": 0.9320652173913043,
+        "other_accuracy": 0.8076923076923077,
+        "other_n": 26
+      },
+      "pog570": {
+        "overall": {
+          "n": 380,
+          "accuracy": 0.6131578947368421,
+          "top3_accuracy": 0.8552631578947368
+        },
+        "by_biopsy_site": [
+          {
+            "BIOPSY_COHORT": "Abdomen",
+            "accuracy": 0.647,
+            "n": 17
+          },
+          {
+            "BIOPSY_COHORT": "Chest Wall",
+            "accuracy": 0.862,
+            "n": 29
+          },
+          {
+            "BIOPSY_COHORT": "Liver",
+            "accuracy": 0.441,
+            "n": 179
+          },
+          {
+            "BIOPSY_COHORT": "Lymphatic System",
+            "accuracy": 0.773,
+            "n": 75
+          },
+          {
+            "BIOPSY_COHORT": "Respiratory System",
+            "accuracy": 0.774,
+            "n": 31
+          },
+          {
+            "BIOPSY_COHORT": "Soft Tissue",
+            "accuracy": 0.895,
+            "n": 19
+          }
+        ],
+        "by_purity": [
+          {
+            "purity_bin": "<=40%",
+            "accuracy": 0.433,
+            "n": 60
+          },
+          {
+            "purity_bin": "41-60%",
+            "accuracy": 0.593,
+            "n": 150
+          },
+          {
+            "purity_bin": "61-80%",
+            "accuracy": 0.626,
+            "n": 115
+          },
+          {
+            "purity_bin": "81-100%",
+            "accuracy": 0.836,
+            "n": 55
+          }
+        ],
+        "liver_called_LIHC": 89,
+        "per_cohort": [
+          {
+            "ANALYSIS_COHORT": "ACC",
+            "correct": 2,
+            "n": 2
+          },
+          {
+            "ANALYSIS_COHORT": "BLCA",
+            "correct": 0,
+            "n": 1
+          },
+          {
+            "ANALYSIS_COHORT": "BRCA",
+            "correct": 91,
+            "n": 124
+          },
+          {
+            "ANALYSIS_COHORT": "CERV",
+            "correct": 2,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "CHOL",
+            "correct": 3,
+            "n": 11
+          },
+          {
+            "ANALYSIS_COHORT": "CNS-PNS",
+            "correct": 0,
+            "n": 1
+          },
+          {
+            "ANALYSIS_COHORT": "COLO",
+            "correct": 41,
+            "n": 69
+          },
+          {
+            "ANALYSIS_COHORT": "ESCA",
+            "correct": 0,
+            "n": 9
+          },
+          {
+            "ANALYSIS_COHORT": "HCC",
+            "correct": 1,
+            "n": 1
+          },
+          {
+            "ANALYSIS_COHORT": "HNSC",
+            "correct": 1,
+            "n": 2
+          },
+          {
+            "ANALYSIS_COHORT": "KDNY",
+            "correct": 1,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "LUNG",
+            "correct": 17,
+            "n": 24
+          },
+          {
+            "ANALYSIS_COHORT": "OV",
+            "correct": 18,
+            "n": 25
+          },
+          {
+            "ANALYSIS_COHORT": "PANC",
+            "correct": 7,
+            "n": 32
+          },
+          {
+            "ANALYSIS_COHORT": "PRAD",
+            "correct": 3,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "SARC",
+            "correct": 28,
+            "n": 33
+          },
+          {
+            "ANALYSIS_COHORT": "SKCM",
+            "correct": 7,
+            "n": 9
+          },
+          {
+            "ANALYSIS_COHORT": "STAD",
+            "correct": 1,
+            "n": 6
+          },
+          {
+            "ANALYSIS_COHORT": "THCA",
+            "correct": 1,
+            "n": 4
+          },
+          {
+            "ANALYSIS_COHORT": "THYM",
+            "correct": 3,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "UCEC",
+            "correct": 3,
+            "n": 9
+          },
+          {
+            "ANALYSIS_COHORT": "UVM",
+            "correct": 3,
+            "n": 6
+          }
+        ]
+      }
+    },
+    "logreg_default_mix": {
+      "tcga_test": {
+        "macro_f1": 0.9549198070736153,
+        "balanced_accuracy": 0.9573408747551524,
+        "accuracy": 0.9696969696969697,
+        "top3_accuracy": 0.9986225895316805
+      },
+      "cptac3": {
+        "n": 1266,
+        "accuracy": 0.9067930489731437,
+        "top3_accuracy": 0.9913112164296999
+      },
+      "met500": {
+        "n": 437,
+        "accuracy": 0.6956521739130435,
+        "top3_accuracy": 0.8146453089244852
+      },
+      "met500_by_biopsy_site": [
+        {
+          "biopsy_tissue": "bone_marrow",
+          "accuracy": 0.727,
+          "n": 44
+        },
+        {
+          "biopsy_tissue": "liver",
+          "accuracy": 0.569,
+          "n": 123
+        },
+        {
+          "biopsy_tissue": "lung",
+          "accuracy": 0.6,
+          "n": 35
+        },
+        {
+          "biopsy_tissue": "lymph_node",
+          "accuracy": 0.792,
+          "n": 101
+        },
+        {
+          "biopsy_tissue": "skin",
+          "accuracy": 0.8,
+          "n": 20
+        },
+        {
+          "biopsy_tissue": "soft_tissue",
+          "accuracy": 0.741,
+          "n": 81
+        }
+      ],
+      "met500_liver_called_LIHC": 16,
+      "tcga_metastases": {
+        "n": 394,
+        "accuracy": 0.9517766497461929,
+        "top3_accuracy": 0.9847715736040609,
+        "melanoma_accuracy": 0.9538043478260869,
+        "other_accuracy": 0.9230769230769231,
+        "other_n": 26
+      },
+      "pog570": {
+        "overall": {
+          "n": 380,
+          "accuracy": 0.7526315789473684,
+          "top3_accuracy": 0.8842105263157894
+        },
+        "by_biopsy_site": [
+          {
+            "BIOPSY_COHORT": "Abdomen",
+            "accuracy": 0.706,
+            "n": 17
+          },
+          {
+            "BIOPSY_COHORT": "Chest Wall",
+            "accuracy": 0.897,
+            "n": 29
+          },
+          {
+            "BIOPSY_COHORT": "Liver",
+            "accuracy": 0.709,
+            "n": 179
+          },
+          {
+            "BIOPSY_COHORT": "Lymphatic System",
+            "accuracy": 0.787,
+            "n": 75
+          },
+          {
+            "BIOPSY_COHORT": "Respiratory System",
+            "accuracy": 0.774,
+            "n": 31
+          },
+          {
+            "BIOPSY_COHORT": "Soft Tissue",
+            "accuracy": 0.895,
+            "n": 19
+          }
+        ],
+        "by_purity": [
+          {
+            "purity_bin": "<=40%",
+            "accuracy": 0.617,
+            "n": 60
+          },
+          {
+            "purity_bin": "41-60%",
+            "accuracy": 0.727,
+            "n": 150
+          },
+          {
+            "purity_bin": "61-80%",
+            "accuracy": 0.817,
+            "n": 115
+          },
+          {
+            "purity_bin": "81-100%",
+            "accuracy": 0.836,
+            "n": 55
+          }
+        ],
+        "liver_called_LIHC": 27,
+        "per_cohort": [
+          {
+            "ANALYSIS_COHORT": "ACC",
+            "correct": 2,
+            "n": 2
+          },
+          {
+            "ANALYSIS_COHORT": "BLCA",
+            "correct": 1,
+            "n": 1
+          },
+          {
+            "ANALYSIS_COHORT": "BRCA",
+            "correct": 117,
+            "n": 124
+          },
+          {
+            "ANALYSIS_COHORT": "CERV",
+            "correct": 1,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "CHOL",
+            "correct": 2,
+            "n": 11
+          },
+          {
+            "ANALYSIS_COHORT": "CNS-PNS",
+            "correct": 0,
+            "n": 1
+          },
+          {
+            "ANALYSIS_COHORT": "COLO",
+            "correct": 61,
+            "n": 69
+          },
+          {
+            "ANALYSIS_COHORT": "ESCA",
+            "correct": 0,
+            "n": 9
+          },
+          {
+            "ANALYSIS_COHORT": "HCC",
+            "correct": 1,
+            "n": 1
+          },
+          {
+            "ANALYSIS_COHORT": "HNSC",
+            "correct": 0,
+            "n": 2
+          },
+          {
+            "ANALYSIS_COHORT": "KDNY",
+            "correct": 3,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "LUNG",
+            "correct": 20,
+            "n": 24
+          },
+          {
+            "ANALYSIS_COHORT": "OV",
+            "correct": 18,
+            "n": 25
+          },
+          {
+            "ANALYSIS_COHORT": "PANC",
+            "correct": 8,
+            "n": 32
+          },
+          {
+            "ANALYSIS_COHORT": "PRAD",
+            "correct": 3,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "SARC",
+            "correct": 26,
+            "n": 33
+          },
+          {
+            "ANALYSIS_COHORT": "SKCM",
+            "correct": 8,
+            "n": 9
+          },
+          {
+            "ANALYSIS_COHORT": "STAD",
+            "correct": 4,
+            "n": 6
+          },
+          {
+            "ANALYSIS_COHORT": "THCA",
+            "correct": 1,
+            "n": 4
+          },
+          {
+            "ANALYSIS_COHORT": "THYM",
+            "correct": 3,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "UCEC",
+            "correct": 3,
+            "n": 9
+          },
+          {
+            "ANALYSIS_COHORT": "UVM",
+            "correct": 4,
+            "n": 6
+          }
+        ]
+      }
+    },
+    "logreg_tuned_mix": {
+      "tcga_test": {
+        "macro_f1": 0.956824100974079,
+        "balanced_accuracy": 0.9609533164879872,
+        "accuracy": 0.9703856749311295,
+        "top3_accuracy": 0.9979338842975206
+      },
+      "cptac3": {
+        "n": 1266,
+        "accuracy": 0.9178515007898894,
+        "top3_accuracy": 0.9913112164296999
+      },
+      "met500": {
+        "n": 437,
+        "accuracy": 0.6796338672768879,
+        "top3_accuracy": 0.7986270022883295
+      },
+      "met500_by_biopsy_site": [
+        {
+          "biopsy_tissue": "bone_marrow",
+          "accuracy": 0.841,
+          "n": 44
+        },
+        {
+          "biopsy_tissue": "liver",
+          "accuracy": 0.553,
+          "n": 123
+        },
+        {
+          "biopsy_tissue": "lung",
+          "accuracy": 0.6,
+          "n": 35
+        },
+        {
+          "biopsy_tissue": "lymph_node",
+          "accuracy": 0.792,
+          "n": 101
+        },
+        {
+          "biopsy_tissue": "skin",
+          "accuracy": 0.65,
+          "n": 20
+        },
+        {
+          "biopsy_tissue": "soft_tissue",
+          "accuracy": 0.667,
+          "n": 81
+        }
+      ],
+      "met500_liver_called_LIHC": 21,
+      "tcga_metastases": {
+        "n": 394,
+        "accuracy": 0.9619289340101523,
+        "top3_accuracy": 0.9873096446700508,
+        "melanoma_accuracy": 0.9646739130434783,
+        "other_accuracy": 0.9230769230769231,
+        "other_n": 26
+      },
+      "pog570": {
+        "overall": {
+          "n": 380,
+          "accuracy": 0.7763157894736842,
+          "top3_accuracy": 0.8842105263157894
+        },
+        "by_biopsy_site": [
+          {
+            "BIOPSY_COHORT": "Abdomen",
+            "accuracy": 0.765,
+            "n": 17
+          },
+          {
+            "BIOPSY_COHORT": "Chest Wall",
+            "accuracy": 0.862,
+            "n": 29
+          },
+          {
+            "BIOPSY_COHORT": "Liver",
+            "accuracy": 0.749,
+            "n": 179
+          },
+          {
+            "BIOPSY_COHORT": "Lymphatic System",
+            "accuracy": 0.813,
+            "n": 75
+          },
+          {
+            "BIOPSY_COHORT": "Respiratory System",
+            "accuracy": 0.71,
+            "n": 31
+          },
+          {
+            "BIOPSY_COHORT": "Soft Tissue",
+            "accuracy": 0.895,
+            "n": 19
+          }
+        ],
+        "by_purity": [
+          {
+            "purity_bin": "<=40%",
+            "accuracy": 0.633,
+            "n": 60
+          },
+          {
+            "purity_bin": "41-60%",
+            "accuracy": 0.76,
+            "n": 150
+          },
+          {
+            "purity_bin": "61-80%",
+            "accuracy": 0.843,
+            "n": 115
+          },
+          {
+            "purity_bin": "81-100%",
+            "accuracy": 0.836,
+            "n": 55
+          }
+        ],
+        "liver_called_LIHC": 24,
+        "per_cohort": [
+          {
+            "ANALYSIS_COHORT": "ACC",
+            "correct": 2,
+            "n": 2
+          },
+          {
+            "ANALYSIS_COHORT": "BLCA",
+            "correct": 1,
+            "n": 1
+          },
+          {
+            "ANALYSIS_COHORT": "BRCA",
+            "correct": 119,
+            "n": 124
+          },
+          {
+            "ANALYSIS_COHORT": "CERV",
+            "correct": 2,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "CHOL",
+            "correct": 3,
+            "n": 11
+          },
+          {
+            "ANALYSIS_COHORT": "CNS-PNS",
+            "correct": 0,
+            "n": 1
+          },
+          {
+            "ANALYSIS_COHORT": "COLO",
+            "correct": 63,
+            "n": 69
+          },
+          {
+            "ANALYSIS_COHORT": "ESCA",
+            "correct": 0,
+            "n": 9
+          },
+          {
+            "ANALYSIS_COHORT": "HCC",
+            "correct": 1,
+            "n": 1
+          },
+          {
+            "ANALYSIS_COHORT": "HNSC",
+            "correct": 0,
+            "n": 2
+          },
+          {
+            "ANALYSIS_COHORT": "KDNY",
+            "correct": 3,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "LUNG",
+            "correct": 19,
+            "n": 24
+          },
+          {
+            "ANALYSIS_COHORT": "OV",
+            "correct": 19,
+            "n": 25
+          },
+          {
+            "ANALYSIS_COHORT": "PANC",
+            "correct": 12,
+            "n": 32
+          },
+          {
+            "ANALYSIS_COHORT": "PRAD",
+            "correct": 3,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "SARC",
+            "correct": 22,
+            "n": 33
+          },
+          {
+            "ANALYSIS_COHORT": "SKCM",
+            "correct": 8,
+            "n": 9
+          },
+          {
+            "ANALYSIS_COHORT": "STAD",
+            "correct": 4,
+            "n": 6
+          },
+          {
+            "ANALYSIS_COHORT": "THCA",
+            "correct": 1,
+            "n": 4
+          },
+          {
+            "ANALYSIS_COHORT": "THYM",
+            "correct": 3,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "UCEC",
+            "correct": 4,
+            "n": 9
+          },
+          {
+            "ANALYSIS_COHORT": "UVM",
+            "correct": 6,
+            "n": 6
+          }
+        ]
+      }
+    },
+    "lgbm_tumours_only": {
+      "tcga_test": {
+        "macro_f1": 0.9337532477845798,
+        "balanced_accuracy": 0.9367494762097326,
+        "accuracy": 0.9586776859504132,
+        "top3_accuracy": 0.9944903581267218
+      },
+      "cptac3": {
+        "n": 1266,
+        "accuracy": 0.8941548183254344,
+        "top3_accuracy": 0.9897314375987362
+      },
+      "met500": {
+        "n": 437,
+        "accuracy": 0.6613272311212814,
+        "top3_accuracy": 0.782608695652174
+      },
+      "met500_by_biopsy_site": [
+        {
+          "biopsy_tissue": "bone_marrow",
+          "accuracy": 0.909,
+          "n": 44
+        },
+        {
+          "biopsy_tissue": "liver",
+          "accuracy": 0.447,
+          "n": 123
+        },
+        {
+          "biopsy_tissue": "lung",
+          "accuracy": 0.429,
+          "n": 35
+        },
+        {
+          "biopsy_tissue": "lymph_node",
+          "accuracy": 0.772,
+          "n": 101
+        },
+        {
+          "biopsy_tissue": "skin",
+          "accuracy": 0.8,
+          "n": 20
+        },
+        {
+          "biopsy_tissue": "soft_tissue",
+          "accuracy": 0.741,
+          "n": 81
+        }
+      ],
+      "met500_liver_called_LIHC": 39,
+      "tcga_metastases": {
+        "n": 394,
+        "accuracy": 0.9314720812182741,
+        "top3_accuracy": 0.9670050761421319,
+        "melanoma_accuracy": 0.9402173913043478,
+        "other_accuracy": 0.8076923076923077,
+        "other_n": 26
+      },
+      "pog570": {
+        "overall": {
+          "n": 380,
+          "accuracy": 0.631578947368421,
+          "top3_accuracy": 0.8368421052631579
+        },
+        "by_biopsy_site": [
+          {
+            "BIOPSY_COHORT": "Abdomen",
+            "accuracy": 0.765,
+            "n": 17
+          },
+          {
+            "BIOPSY_COHORT": "Chest Wall",
+            "accuracy": 0.862,
+            "n": 29
+          },
+          {
+            "BIOPSY_COHORT": "Liver",
+            "accuracy": 0.486,
+            "n": 179
+          },
+          {
+            "BIOPSY_COHORT": "Lymphatic System",
+            "accuracy": 0.813,
+            "n": 75
+          },
+          {
+            "BIOPSY_COHORT": "Respiratory System",
+            "accuracy": 0.516,
+            "n": 31
+          },
+          {
+            "BIOPSY_COHORT": "Soft Tissue",
+            "accuracy": 0.895,
+            "n": 19
+          }
+        ],
+        "by_purity": [
+          {
+            "purity_bin": "<=40%",
+            "accuracy": 0.517,
+            "n": 60
+          },
+          {
+            "purity_bin": "41-60%",
+            "accuracy": 0.58,
+            "n": 150
+          },
+          {
+            "purity_bin": "61-80%",
+            "accuracy": 0.678,
+            "n": 115
+          },
+          {
+            "purity_bin": "81-100%",
+            "accuracy": 0.8,
+            "n": 55
+          }
+        ],
+        "liver_called_LIHC": 70,
+        "per_cohort": [
+          {
+            "ANALYSIS_COHORT": "ACC",
+            "correct": 2,
+            "n": 2
+          },
+          {
+            "ANALYSIS_COHORT": "BLCA",
+            "correct": 1,
+            "n": 1
+          },
+          {
+            "ANALYSIS_COHORT": "BRCA",
+            "correct": 99,
+            "n": 124
+          },
+          {
+            "ANALYSIS_COHORT": "CERV",
+            "correct": 1,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "CHOL",
+            "correct": 5,
+            "n": 11
+          },
+          {
+            "ANALYSIS_COHORT": "CNS-PNS",
+            "correct": 0,
+            "n": 1
+          },
+          {
+            "ANALYSIS_COHORT": "COLO",
+            "correct": 42,
+            "n": 69
+          },
+          {
+            "ANALYSIS_COHORT": "ESCA",
+            "correct": 0,
+            "n": 9
+          },
+          {
+            "ANALYSIS_COHORT": "HCC",
+            "correct": 1,
+            "n": 1
+          },
+          {
+            "ANALYSIS_COHORT": "HNSC",
+            "correct": 0,
+            "n": 2
+          },
+          {
+            "ANALYSIS_COHORT": "KDNY",
+            "correct": 1,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "LUNG",
+            "correct": 19,
+            "n": 24
+          },
+          {
+            "ANALYSIS_COHORT": "OV",
+            "correct": 17,
+            "n": 25
+          },
+          {
+            "ANALYSIS_COHORT": "PANC",
+            "correct": 6,
+            "n": 32
+          },
+          {
+            "ANALYSIS_COHORT": "PRAD",
+            "correct": 3,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "SARC",
+            "correct": 25,
+            "n": 33
+          },
+          {
+            "ANALYSIS_COHORT": "SKCM",
+            "correct": 9,
+            "n": 9
+          },
+          {
+            "ANALYSIS_COHORT": "STAD",
+            "correct": 0,
+            "n": 6
+          },
+          {
+            "ANALYSIS_COHORT": "THCA",
+            "correct": 1,
+            "n": 4
+          },
+          {
+            "ANALYSIS_COHORT": "THYM",
+            "correct": 3,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "UCEC",
+            "correct": 4,
+            "n": 9
+          },
+          {
+            "ANALYSIS_COHORT": "UVM",
+            "correct": 1,
+            "n": 6
+          }
+        ]
+      }
+    },
+    "lgbm_tuned_mix": {
+      "tcga_test": {
+        "macro_f1": 0.9444383592439117,
+        "balanced_accuracy": 0.9458742177903507,
+        "accuracy": 0.9648760330578512,
+        "top3_accuracy": 0.9958677685950413
+      },
+      "cptac3": {
+        "n": 1266,
+        "accuracy": 0.9589257503949447,
+        "top3_accuracy": 0.9960505529225908
+      },
+      "met500": {
+        "n": 437,
+        "accuracy": 0.7162471395881007,
+        "top3_accuracy": 0.8329519450800915
+      },
+      "met500_by_biopsy_site": [
+        {
+          "biopsy_tissue": "bone_marrow",
+          "accuracy": 0.909,
+          "n": 44
+        },
+        {
+          "biopsy_tissue": "liver",
+          "accuracy": 0.553,
+          "n": 123
+        },
+        {
+          "biopsy_tissue": "lung",
+          "accuracy": 0.514,
+          "n": 35
+        },
+        {
+          "biopsy_tissue": "lymph_node",
+          "accuracy": 0.782,
+          "n": 101
+        },
+        {
+          "biopsy_tissue": "skin",
+          "accuracy": 0.85,
+          "n": 20
+        },
+        {
+          "biopsy_tissue": "soft_tissue",
+          "accuracy": 0.778,
+          "n": 81
+        }
+      ],
+      "met500_liver_called_LIHC": 32,
+      "tcga_metastases": {
+        "n": 394,
+        "accuracy": 0.9213197969543148,
+        "top3_accuracy": 0.9593908629441624,
+        "melanoma_accuracy": 0.9266304347826086,
+        "other_accuracy": 0.8461538461538461,
+        "other_n": 26
+      },
+      "pog570": {
+        "overall": {
+          "n": 380,
+          "accuracy": 0.7447368421052631,
+          "top3_accuracy": 0.8868421052631579
+        },
+        "by_biopsy_site": [
+          {
+            "BIOPSY_COHORT": "Abdomen",
+            "accuracy": 0.765,
+            "n": 17
+          },
+          {
+            "BIOPSY_COHORT": "Chest Wall",
+            "accuracy": 0.897,
+            "n": 29
+          },
+          {
+            "BIOPSY_COHORT": "Liver",
+            "accuracy": 0.654,
+            "n": 179
+          },
+          {
+            "BIOPSY_COHORT": "Lymphatic System",
+            "accuracy": 0.827,
+            "n": 75
+          },
+          {
+            "BIOPSY_COHORT": "Respiratory System",
+            "accuracy": 0.806,
+            "n": 31
+          },
+          {
+            "BIOPSY_COHORT": "Soft Tissue",
+            "accuracy": 0.895,
+            "n": 19
+          }
+        ],
+        "by_purity": [
+          {
+            "purity_bin": "<=40%",
+            "accuracy": 0.633,
+            "n": 60
+          },
+          {
+            "purity_bin": "41-60%",
+            "accuracy": 0.7,
+            "n": 150
+          },
+          {
+            "purity_bin": "61-80%",
+            "accuracy": 0.817,
+            "n": 115
+          },
+          {
+            "purity_bin": "81-100%",
+            "accuracy": 0.836,
+            "n": 55
+          }
+        ],
+        "liver_called_LIHC": 42,
+        "per_cohort": [
+          {
+            "ANALYSIS_COHORT": "ACC",
+            "correct": 2,
+            "n": 2
+          },
+          {
+            "ANALYSIS_COHORT": "BLCA",
+            "correct": 1,
+            "n": 1
+          },
+          {
+            "ANALYSIS_COHORT": "BRCA",
+            "correct": 118,
+            "n": 124
+          },
+          {
+            "ANALYSIS_COHORT": "CERV",
+            "correct": 1,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "CHOL",
+            "correct": 2,
+            "n": 11
+          },
+          {
+            "ANALYSIS_COHORT": "CNS-PNS",
+            "correct": 0,
+            "n": 1
+          },
+          {
+            "ANALYSIS_COHORT": "COLO",
+            "correct": 55,
+            "n": 69
+          },
+          {
+            "ANALYSIS_COHORT": "ESCA",
+            "correct": 0,
+            "n": 9
+          },
+          {
+            "ANALYSIS_COHORT": "HCC",
+            "correct": 1,
+            "n": 1
+          },
+          {
+            "ANALYSIS_COHORT": "HNSC",
+            "correct": 0,
+            "n": 2
+          },
+          {
+            "ANALYSIS_COHORT": "KDNY",
+            "correct": 2,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "LUNG",
+            "correct": 20,
+            "n": 24
+          },
+          {
+            "ANALYSIS_COHORT": "OV",
+            "correct": 18,
+            "n": 25
+          },
+          {
+            "ANALYSIS_COHORT": "PANC",
+            "correct": 8,
+            "n": 32
+          },
+          {
+            "ANALYSIS_COHORT": "PRAD",
+            "correct": 3,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "SARC",
+            "correct": 29,
+            "n": 33
+          },
+          {
+            "ANALYSIS_COHORT": "SKCM",
+            "correct": 8,
+            "n": 9
+          },
+          {
+            "ANALYSIS_COHORT": "STAD",
+            "correct": 1,
+            "n": 6
+          },
+          {
+            "ANALYSIS_COHORT": "THCA",
+            "correct": 1,
+            "n": 4
+          },
+          {
+            "ANALYSIS_COHORT": "THYM",
+            "correct": 3,
+            "n": 3
+          },
+          {
+            "ANALYSIS_COHORT": "UCEC",
+            "correct": 4,
+            "n": 9
+          },
+          {
+            "ANALYSIS_COHORT": "UVM",
+            "correct": 6,
+            "n": 6
+          }
+        ]
+      }
+    }
+  },
+  "paired_tests": {
+    "logreg_base_vs_tuned": {
+      "met500": {
+        "only_first_correct": 27,
+        "only_second_correct": 34,
+        "p_value": 0.4426260049464714
+      },
+      "pog570": {
+        "only_first_correct": 7,
+        "only_second_correct": 69,
+        "p_value": 6.417967005513454e-14
+      }
+    },
+    "logreg_default_vs_tuned": {
+      "met500": {
+        "only_first_correct": 18,
+        "only_second_correct": 11,
+        "p_value": 0.26493089646101
+      },
+      "pog570": {
+        "only_first_correct": 6,
+        "only_second_correct": 15,
+        "p_value": 0.0783538818359375
+      }
+    },
+    "lgbm_base_vs_tuned": {
+      "met500": {
+        "only_first_correct": 9,
+        "only_second_correct": 33,
+        "p_value": 0.0002715392342906853
+      },
+      "pog570": {
+        "only_first_correct": 9,
+        "only_second_correct": 52,
+        "p_value": 1.802802378388091e-08
+      }
+    },
+    "logreg_tuned_vs_lgbm_tuned": {
+      "met500": {
+        "only_first_correct": 19,
+        "only_second_correct": 35,
+        "p_value": 0.04022356409571669
+      },
+      "pog570": {
+        "only_first_correct": 25,
+        "only_second_correct": 13,
+        "p_value": 0.07295138851623051
+      }
+    }
+  }
+}
