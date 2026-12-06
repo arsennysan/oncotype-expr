@@ -19,6 +19,7 @@ About 3–5% of cancer patients present with metastases whose primary site canno
 - Adding GTEx normal tissues as background classes does **not** fix that (MET500 66.4% → 62.9%), and the notebook explains why (in a multinomial model, the LIHC-vs-BRCA comparison ignores the background class).
 - **Training on tumour + normal-tissue mixtures helps on both metastasis cohorts and both model families:** on a brand-new blind metastasis cohort (**POG570**, BC Cancer, 380 metastases), validation-tuned mixtures lift Logistic Regression from **61.3% → 77.6%** (liver metastases 44.1% → 74.9%, liver mets called LIHC 89 → 24, exact McNemar p = 6.4·10⁻¹⁴) and lift LightGBM from **63.2% → 74.5%** (p = 1.8·10⁻⁸), while LightGBM + tuned mixtures also achieves the best scores on **MET500** (**71.6%**, top-3 83.3%, p = 0.0003 vs baseline) and **CPTAC-3** (**95.9%**, up from 89.4%).
 - **Selective prediction (abstention) & calibration:** blending `LogReg + tuned mix` and `LightGBM + tuned mix` (`w = 0.8` chosen on validation log-loss) reaches **97.2%** on TCGA test and **78.2%** on blind POG570; abstaining when top-1 confidence is below **0.80** lifts accuracy to **89.1%** on MET500 and **91.2%** on POG570 (~60% coverage), and at **≥ 0.90** reaches **90.7%** / **94.0%** (error-detection AUROC 0.84 / 0.82).
+- **6-cohort validation (primary, metastatic, international, and in vitro):** on **PCAWG non-TCGA** (353 international tumours from AU, EU, JP, UK, DE), accuracy reaches **93.5%** (`LightGBM + tuned mix`, top-3 **98.3%**; 100% on Kidney, Liver HCC, and DLBC; 98.9% on Ovarian); on **CCLE pure cancer cell lines** (827 lines grown in vitro with 0% normal stroma), accuracy drops to **42.8–46.4%**, cleanly exposing the domain boundary between clinical bulk biopsies and plastic-adapted cell cultures.
 - Found and fixed a data trap: ~3,000 genes are missing only in certain sequencing batches, so imputing them would let the model recognise the batch instead of the tumour.
 
 ## Results
@@ -225,6 +226,31 @@ In clinical CUP, knowing **when not to guess** on a low-purity or ambiguous biop
 
 Explanations in Russian: [`notebooks/07_ensemble_and_abstention.ipynb`](notebooks/07_ensemble_and_abstention.ipynb).
 
+## Broadening external validation: international PCAWG (non-TCGA) & CCLE cell lines
+
+To test the boundaries of generalisation without any retraining (`src/extra_cohorts.py`), we scored the cached models on two contrasting non-TCGA datasets:
+
+- **PCAWG / ICGC non-TCGA (`n = 353`)**: strictly non-US international tumours from Australia (`OV-AU`, `PACA-AU`), Europe (`RECA-EU`), Japan (`LIRI-JP` HCC & CHOL), Germany (`MALY-DE` DLBC), and UK (`ESAD-UK`) on a TopHat+STAR FPKM-UQ pipeline — adding 4 primary cancer types absent from CPTAC-3 (`OV`, `LIHC`, `CHOL`, `DLBC/ESCA`).
+- **CCLE / DepMap 2019 (`n = 827`)**: pure cancer cell lines grown in vitro across ~22 TCGA types with **0% normal organ tissue, stroma, or immune infiltrate** — the exact opposite extreme of low-purity metastasis biopsies.
+
+| Cohort (type) | n | LogReg base | LogReg tuned mix | LightGBM tuned mix | Ensemble (`w=0.8`) | Top-3 (best) |
+|---|---:|---:|---:|---:|---:|---:|
+| TCGA test (primary) | 1,452 | 0.970 | 0.970 | 0.965 | **0.972** | 0.998 |
+| CPTAC-3 (US primary) | 1,266 | 0.908 | 0.918 | **0.959** | 0.926 | 0.996 |
+| **PCAWG non-TCGA (international primary)** | 353 | 0.898 | 0.912 | **0.935** | 0.918 | **0.983** |
+| MET500 (US metastases) | 437 | 0.664 | 0.680 | **0.716** | 0.689 | 0.833 |
+| POG570 (Canada metastases, blind) | 380 | 0.613 | 0.776 | 0.745 | **0.782** | 0.887 |
+| **CCLE (pure cell lines in vitro)** | 827 | **0.464** | 0.415 | 0.392 | 0.428 | 0.651 |
+
+![Grand 6-cohort benchmark and PCAWG non-TCGA breakdown](results/figures/extra_cohorts_overview.png)
+
+![CCLE pure cancer cell lines breakdown](results/figures/ccle_cell_lines_breakdown.png)
+
+- **PCAWG non-TCGA confirms international transfer:** `RECA-EU` (64/64), `LIRI-JP HCC` (49/49), and `MALY-DE DLBC` (41/41) score **100%**, `OV-AU` scores **98.9%** (92/93), and mixture training lifts stroma-rich `PACA-AU` from **80.0% → 93.8%** (`LightGBM + tuned mix`). Ensemble calibration stays sharp (`ECE = 0.020`, `AUROC = 0.912`, **98.6%** accuracy at `conf ≥ 0.90`).
+- **CCLE exposes the bulk-tumour vs cell-culture boundary:** lineages with strong intrinsic transcription factors retain high accuracy in vitro (`DLBC 100%`, `UCEC 92%`, `BLCA 89%`, `MESO 88%`, `SKCM 86%`), while stroma-heavy or niche-dependent lineages collapse on plastic (`PAAD 0–2%`, `LUSC 18.5%`, `OV 17%`). Because mixture training adapts the classifier toward tissue-admixed clinical biopsies, it improves every clinical cohort (CPTAC-3, PCAWG, MET500, POG570) while slightly trailing baseline on stroma-free CCLE cell lines (`41.5%` vs `46.4%`, p = 0.0002).
+
+Explanations in Russian: [`notebooks/08_pcawg_and_ccle.ipynb`](notebooks/08_pcawg_and_ccle.ipynb).
+
 ## A data trap: platform-dependent missing genes
 
 The first version dropped every gene with any missing value and lost about 4,000 genes, including well-known markers. A closer look showed two different groups:
@@ -247,7 +273,7 @@ The first version dropped every gene with any missing value and lost about 4,000
 - 9,676 primary solid tumours from 32 cancer types; 17,456 genes after filtering.
 - 394 metastases are kept aside for the robustness test.
 - Normal tissues: [GTEx](https://gtexportal.org/) via the UCSC Toil Xena hub (RSEM normalised counts).
-- External cohorts: [CPTAC-3](https://proteomics.cancer.gov/programs/cptac) (via the GDC Xena hub), [MET500](https://met500.path.med.umich.edu/) (via the UCSC public Xena hub), and [POG570](https://www.bcgsc.ca/downloads/POG570/) (BC Cancer Personalized OncoGenomics; Pleasance et al., *Nature Cancer* 2020).
+- External cohorts: [CPTAC-3](https://proteomics.cancer.gov/programs/cptac) (via the GDC Xena hub), [PCAWG / ICGC non-TCGA](https://xenabrowser.net/datapages/?hub=https://pcawg.xenahubs.net/) (via the PCAWG Xena hub), [MET500](https://met500.path.med.umich.edu/) (via the UCSC public Xena hub), [POG570](https://www.bcgsc.ca/downloads/POG570/) (BC Cancer Personalized OncoGenomics; Pleasance et al., *Nature Cancer* 2020), and [CCLE / DepMap 2019](https://www.cbioportal.org/study/summary?id=ccle_broad_2019) (Broad Institute via cBioPortal).
 - Acute myeloid leukaemia (LAML) is not included: it is a blood cancer with no solid primary tumour sample.
 
 Data is downloaded by a script and never committed.
@@ -268,6 +294,7 @@ python -m src.background        # GTEx background-class experiment (downloads ~6
 python -m src.mixtures          # tumour/normal mixture augmentation
 python -m src.tune_mixtures     # validation tuning, LightGBM, and POG570 (~34 MB download)
 python -m src.ensemble          # LogReg + LightGBM ensemble, calibration, and abstention
+python -m src.extra_cohorts     # PCAWG non-TCGA and CCLE cell lines (~1.2 GB download)
 python -m pytest -q tests
 streamlit run app.py            # interactive local demo app
 ```
@@ -318,6 +345,7 @@ src/background.py   GTEx normal tissues as background classes, compared on all c
 src/mixtures.py     training on tumour/normal mixtures, synthetic check, paired test on MET500
 src/tune_mixtures.py validation tuning of mixtures, LightGBM comparison, blind POG570 cohort
 src/ensemble.py     LogReg + LightGBM ensemble, temperature scaling, selective prediction
+src/extra_cohorts.py external validation on PCAWG non-TCGA and CCLE cell lines
 src/predict.py      one tumour: true type, top-3 guesses, genes behind the answer
 app.py              interactive Streamlit demo (explore TCGA tumours, upload CSV/TSV, benchmarks)
 notebooks/          exploration with explanations

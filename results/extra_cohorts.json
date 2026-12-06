@@ -1,0 +1,1209 @@
+{
+  "pcawg_non_tcga": {
+    "n_samples": 353,
+    "shared_genes_present": 14734,
+    "shared_genes_total": 15629,
+    "models": {
+      "logreg_tumours_only": {
+        "overall": {
+          "n": 353,
+          "accuracy": 0.8980169971671388,
+          "top3_accuracy": 0.9688385269121813
+        },
+        "by_group": [
+          {
+            "group": "OV-AU (Ovary-AdenoCA)",
+            "accuracy": 0.989,
+            "correct": 92,
+            "n": 93
+          },
+          {
+            "group": "PACA-AU (Panc-AdenoCA)",
+            "accuracy": 0.8,
+            "correct": 64,
+            "n": 80
+          },
+          {
+            "group": "RECA-EU (Kidney-RCC)",
+            "accuracy": 1.0,
+            "correct": 64,
+            "n": 64
+          },
+          {
+            "group": "LIRI-JP (Liver-HCC)",
+            "accuracy": 1.0,
+            "correct": 49,
+            "n": 49
+          },
+          {
+            "group": "MALY-DE (Lymph-BNHL)",
+            "accuracy": 1.0,
+            "correct": 41,
+            "n": 41
+          },
+          {
+            "group": "LIRI-JP (Biliary-AdenoCA)",
+            "accuracy": 0.368,
+            "correct": 7,
+            "n": 19
+          },
+          {
+            "group": "ESAD-UK (Eso-AdenoCA)",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 7
+          }
+        ]
+      },
+      "logreg_tuned_mix": {
+        "overall": {
+          "n": 353,
+          "accuracy": 0.9121813031161473,
+          "top3_accuracy": 0.9716713881019831
+        },
+        "by_group": [
+          {
+            "group": "OV-AU (Ovary-AdenoCA)",
+            "accuracy": 0.989,
+            "correct": 92,
+            "n": 93
+          },
+          {
+            "group": "PACA-AU (Panc-AdenoCA)",
+            "accuracy": 0.862,
+            "correct": 69,
+            "n": 80
+          },
+          {
+            "group": "RECA-EU (Kidney-RCC)",
+            "accuracy": 1.0,
+            "correct": 64,
+            "n": 64
+          },
+          {
+            "group": "LIRI-JP (Liver-HCC)",
+            "accuracy": 1.0,
+            "correct": 49,
+            "n": 49
+          },
+          {
+            "group": "MALY-DE (Lymph-BNHL)",
+            "accuracy": 1.0,
+            "correct": 41,
+            "n": 41
+          },
+          {
+            "group": "LIRI-JP (Biliary-AdenoCA)",
+            "accuracy": 0.368,
+            "correct": 7,
+            "n": 19
+          },
+          {
+            "group": "ESAD-UK (Eso-AdenoCA)",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 7
+          }
+        ]
+      },
+      "lgbm_tuned_mix": {
+        "overall": {
+          "n": 353,
+          "accuracy": 0.9348441926345609,
+          "top3_accuracy": 0.9830028328611898
+        },
+        "by_group": [
+          {
+            "group": "OV-AU (Ovary-AdenoCA)",
+            "accuracy": 0.989,
+            "correct": 92,
+            "n": 93
+          },
+          {
+            "group": "PACA-AU (Panc-AdenoCA)",
+            "accuracy": 0.938,
+            "correct": 75,
+            "n": 80
+          },
+          {
+            "group": "RECA-EU (Kidney-RCC)",
+            "accuracy": 1.0,
+            "correct": 64,
+            "n": 64
+          },
+          {
+            "group": "LIRI-JP (Liver-HCC)",
+            "accuracy": 1.0,
+            "correct": 49,
+            "n": 49
+          },
+          {
+            "group": "MALY-DE (Lymph-BNHL)",
+            "accuracy": 1.0,
+            "correct": 41,
+            "n": 41
+          },
+          {
+            "group": "LIRI-JP (Biliary-AdenoCA)",
+            "accuracy": 0.474,
+            "correct": 9,
+            "n": 19
+          },
+          {
+            "group": "ESAD-UK (Eso-AdenoCA)",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 7
+          }
+        ]
+      },
+      "ensemble": {
+        "overall": {
+          "n": 353,
+          "accuracy": 0.9178470254957507,
+          "top3_accuracy": 0.9716713881019831
+        },
+        "by_group": [
+          {
+            "group": "OV-AU (Ovary-AdenoCA)",
+            "accuracy": 0.989,
+            "correct": 92,
+            "n": 93
+          },
+          {
+            "group": "PACA-AU (Panc-AdenoCA)",
+            "accuracy": 0.875,
+            "correct": 70,
+            "n": 80
+          },
+          {
+            "group": "RECA-EU (Kidney-RCC)",
+            "accuracy": 1.0,
+            "correct": 64,
+            "n": 64
+          },
+          {
+            "group": "LIRI-JP (Liver-HCC)",
+            "accuracy": 1.0,
+            "correct": 49,
+            "n": 49
+          },
+          {
+            "group": "MALY-DE (Lymph-BNHL)",
+            "accuracy": 1.0,
+            "correct": 41,
+            "n": 41
+          },
+          {
+            "group": "LIRI-JP (Biliary-AdenoCA)",
+            "accuracy": 0.421,
+            "correct": 8,
+            "n": 19
+          },
+          {
+            "group": "ESAD-UK (Eso-AdenoCA)",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 7
+          }
+        ],
+        "calibration": {
+          "n": 353,
+          "accuracy": 0.9178470254957507,
+          "mean_confidence": 0.9354126376845976,
+          "ece": 0.020207079856326235,
+          "brier": 0.04837999634736611,
+          "bins": [
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.30000000000000004,
+              "n": 2,
+              "confidence": 0.28492453606833107,
+              "accuracy": 0.0
+            },
+            {
+              "bin_low": 0.30000000000000004,
+              "bin_high": 0.4,
+              "n": 3,
+              "confidence": 0.36021293617111244,
+              "accuracy": 0.0
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "n": 6,
+              "confidence": 0.44071872530645156,
+              "accuracy": 0.5
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6000000000000001,
+              "n": 7,
+              "confidence": 0.555638372121598,
+              "accuracy": 0.5714285714285714
+            },
+            {
+              "bin_low": 0.6000000000000001,
+              "bin_high": 0.7000000000000001,
+              "n": 11,
+              "confidence": 0.6472518065663508,
+              "accuracy": 0.45454545454545453
+            },
+            {
+              "bin_low": 0.7000000000000001,
+              "bin_high": 0.8,
+              "n": 12,
+              "confidence": 0.7327085495743114,
+              "accuracy": 0.6666666666666666
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "n": 20,
+              "confidence": 0.8518131698238356,
+              "accuracy": 0.8
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "n": 292,
+              "confidence": 0.9899584123346737,
+              "accuracy": 0.9863013698630136
+            }
+          ]
+        },
+        "selective": {
+          "error_detection_auroc": 0.9123031077054066,
+          "by_coverage": [
+            {
+              "coverage": 0.4985835694050991,
+              "n_answered": 176,
+              "accuracy": 0.9886363636363636,
+              "min_confidence": 0.9982140324166398
+            },
+            {
+              "coverage": 0.6005665722379604,
+              "n_answered": 212,
+              "accuracy": 0.9858490566037735,
+              "min_confidence": 0.9933585375690456
+            },
+            {
+              "coverage": 0.6997167138810199,
+              "n_answered": 247,
+              "accuracy": 0.9878542510121457,
+              "min_confidence": 0.9792143523252538
+            },
+            {
+              "coverage": 0.7988668555240793,
+              "n_answered": 282,
+              "accuracy": 0.9858156028368794,
+              "min_confidence": 0.9294370652106668
+            },
+            {
+              "coverage": 0.9008498583569405,
+              "n_answered": 318,
+              "accuracy": 0.9685534591194969,
+              "min_confidence": 0.7371112746819596
+            },
+            {
+              "coverage": 1.0,
+              "n_answered": 353,
+              "accuracy": 0.9178470254957507,
+              "min_confidence": 0.2698799154428342
+            }
+          ],
+          "by_threshold": [
+            {
+              "threshold": 0.5,
+              "coverage": 0.9688385269121813,
+              "n_answered": 342,
+              "accuracy": 0.9385964912280702
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.9178470254957507,
+              "n_answered": 324,
+              "accuracy": 0.9629629629629629
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.8838526912181303,
+              "n_answered": 312,
+              "accuracy": 0.9743589743589743
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.8271954674220963,
+              "n_answered": 292,
+              "accuracy": 0.9863013698630136
+            }
+          ]
+        }
+      }
+    },
+    "paired_tests": {
+      "base_vs_lr_mix": {
+        "only_first_correct": 1,
+        "only_second_correct": 6,
+        "p_value": 0.125
+      },
+      "base_vs_ensemble": {
+        "only_first_correct": 1,
+        "only_second_correct": 8,
+        "p_value": 0.0390625
+      },
+      "lr_mix_vs_lgbm_mix": {
+        "only_first_correct": 2,
+        "only_second_correct": 10,
+        "p_value": 0.03857421875
+      }
+    }
+  },
+  "ccle": {
+    "n_samples": 827,
+    "shared_genes_present": 15306,
+    "shared_genes_total": 15629,
+    "models": {
+      "logreg_tumours_only": {
+        "overall": {
+          "n": 827,
+          "accuracy": 0.46432889963724305,
+          "top3_accuracy": 0.6505441354292624
+        },
+        "by_group": [
+          {
+            "group": "LUAD",
+            "accuracy": 0.418,
+            "correct": 33,
+            "n": 79
+          },
+          {
+            "group": "SARC",
+            "accuracy": 0.435,
+            "correct": 30,
+            "n": 69
+          },
+          {
+            "group": "COLO",
+            "accuracy": 0.283,
+            "correct": 17,
+            "n": 60
+          },
+          {
+            "group": "SKCM",
+            "accuracy": 0.842,
+            "correct": 48,
+            "n": 57
+          },
+          {
+            "group": "BRCA",
+            "accuracy": 0.536,
+            "correct": 30,
+            "n": 56
+          },
+          {
+            "group": "PAAD",
+            "accuracy": 0.02,
+            "correct": 1,
+            "n": 49
+          },
+          {
+            "group": "OV",
+            "accuracy": 0.146,
+            "correct": 7,
+            "n": 48
+          },
+          {
+            "group": "LUNG",
+            "accuracy": 0.324,
+            "correct": 12,
+            "n": 37
+          },
+          {
+            "group": "BLCA",
+            "accuracy": 0.8,
+            "correct": 28,
+            "n": 35
+          },
+          {
+            "group": "GBM",
+            "accuracy": 0.647,
+            "correct": 22,
+            "n": 34
+          },
+          {
+            "group": "HNSC",
+            "accuracy": 0.667,
+            "correct": 22,
+            "n": 33
+          },
+          {
+            "group": "ESCA",
+            "accuracy": 0.065,
+            "correct": 2,
+            "n": 31
+          },
+          {
+            "group": "STAD",
+            "accuracy": 0.4,
+            "correct": 12,
+            "n": 30
+          },
+          {
+            "group": "GLIOMA",
+            "accuracy": 0.483,
+            "correct": 14,
+            "n": 29
+          },
+          {
+            "group": "LUSC",
+            "accuracy": 0.185,
+            "correct": 5,
+            "n": 27
+          },
+          {
+            "group": "UCEC",
+            "accuracy": 0.875,
+            "correct": 21,
+            "n": 24
+          },
+          {
+            "group": "KDNY",
+            "accuracy": 0.739,
+            "correct": 17,
+            "n": 23
+          },
+          {
+            "group": "LIHC",
+            "accuracy": 0.565,
+            "correct": 13,
+            "n": 23
+          },
+          {
+            "group": "DLBC",
+            "accuracy": 0.944,
+            "correct": 17,
+            "n": 18
+          },
+          {
+            "group": "MESO",
+            "accuracy": 0.765,
+            "correct": 13,
+            "n": 17
+          },
+          {
+            "group": "KIRC",
+            "accuracy": 0.818,
+            "correct": 9,
+            "n": 11
+          },
+          {
+            "group": "THCA",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 11
+          },
+          {
+            "group": "CHOL",
+            "accuracy": 0.1,
+            "correct": 1,
+            "n": 10
+          },
+          {
+            "group": "CESC",
+            "accuracy": 0.875,
+            "correct": 7,
+            "n": 8
+          },
+          {
+            "group": "PRAD",
+            "accuracy": 0.5,
+            "correct": 3,
+            "n": 6
+          },
+          {
+            "group": "ACC",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 1
+          },
+          {
+            "group": "UVM",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 1
+          }
+        ]
+      },
+      "logreg_tuned_mix": {
+        "overall": {
+          "n": 827,
+          "accuracy": 0.4147521160822249,
+          "top3_accuracy": 0.5731559854897219
+        },
+        "by_group": [
+          {
+            "group": "LUAD",
+            "accuracy": 0.266,
+            "correct": 21,
+            "n": 79
+          },
+          {
+            "group": "SARC",
+            "accuracy": 0.203,
+            "correct": 14,
+            "n": 69
+          },
+          {
+            "group": "COLO",
+            "accuracy": 0.467,
+            "correct": 28,
+            "n": 60
+          },
+          {
+            "group": "SKCM",
+            "accuracy": 0.86,
+            "correct": 49,
+            "n": 57
+          },
+          {
+            "group": "BRCA",
+            "accuracy": 0.554,
+            "correct": 31,
+            "n": 56
+          },
+          {
+            "group": "PAAD",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 49
+          },
+          {
+            "group": "OV",
+            "accuracy": 0.188,
+            "correct": 9,
+            "n": 48
+          },
+          {
+            "group": "LUNG",
+            "accuracy": 0.108,
+            "correct": 4,
+            "n": 37
+          },
+          {
+            "group": "BLCA",
+            "accuracy": 0.857,
+            "correct": 30,
+            "n": 35
+          },
+          {
+            "group": "GBM",
+            "accuracy": 0.5,
+            "correct": 17,
+            "n": 34
+          },
+          {
+            "group": "HNSC",
+            "accuracy": 0.03,
+            "correct": 1,
+            "n": 33
+          },
+          {
+            "group": "ESCA",
+            "accuracy": 0.032,
+            "correct": 1,
+            "n": 31
+          },
+          {
+            "group": "STAD",
+            "accuracy": 0.533,
+            "correct": 16,
+            "n": 30
+          },
+          {
+            "group": "GLIOMA",
+            "accuracy": 0.448,
+            "correct": 13,
+            "n": 29
+          },
+          {
+            "group": "LUSC",
+            "accuracy": 0.185,
+            "correct": 5,
+            "n": 27
+          },
+          {
+            "group": "UCEC",
+            "accuracy": 0.917,
+            "correct": 22,
+            "n": 24
+          },
+          {
+            "group": "KDNY",
+            "accuracy": 0.739,
+            "correct": 17,
+            "n": 23
+          },
+          {
+            "group": "LIHC",
+            "accuracy": 0.565,
+            "correct": 13,
+            "n": 23
+          },
+          {
+            "group": "DLBC",
+            "accuracy": 1.0,
+            "correct": 18,
+            "n": 18
+          },
+          {
+            "group": "MESO",
+            "accuracy": 0.882,
+            "correct": 15,
+            "n": 17
+          },
+          {
+            "group": "KIRC",
+            "accuracy": 0.727,
+            "correct": 8,
+            "n": 11
+          },
+          {
+            "group": "THCA",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 11
+          },
+          {
+            "group": "CHOL",
+            "accuracy": 0.1,
+            "correct": 1,
+            "n": 10
+          },
+          {
+            "group": "CESC",
+            "accuracy": 0.875,
+            "correct": 7,
+            "n": 8
+          },
+          {
+            "group": "PRAD",
+            "accuracy": 0.5,
+            "correct": 3,
+            "n": 6
+          },
+          {
+            "group": "ACC",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 1
+          },
+          {
+            "group": "UVM",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 1
+          }
+        ]
+      },
+      "lgbm_tuned_mix": {
+        "overall": {
+          "n": 827,
+          "accuracy": 0.39177750906892383,
+          "top3_accuracy": 0.5973397823458283
+        },
+        "by_group": [
+          {
+            "group": "LUAD",
+            "accuracy": 0.266,
+            "correct": 21,
+            "n": 79
+          },
+          {
+            "group": "SARC",
+            "accuracy": 0.58,
+            "correct": 40,
+            "n": 69
+          },
+          {
+            "group": "COLO",
+            "accuracy": 0.567,
+            "correct": 34,
+            "n": 60
+          },
+          {
+            "group": "SKCM",
+            "accuracy": 0.807,
+            "correct": 46,
+            "n": 57
+          },
+          {
+            "group": "BRCA",
+            "accuracy": 0.536,
+            "correct": 30,
+            "n": 56
+          },
+          {
+            "group": "PAAD",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 49
+          },
+          {
+            "group": "OV",
+            "accuracy": 0.25,
+            "correct": 12,
+            "n": 48
+          },
+          {
+            "group": "LUNG",
+            "accuracy": 0.135,
+            "correct": 5,
+            "n": 37
+          },
+          {
+            "group": "BLCA",
+            "accuracy": 0.857,
+            "correct": 30,
+            "n": 35
+          },
+          {
+            "group": "GBM",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 34
+          },
+          {
+            "group": "HNSC",
+            "accuracy": 0.545,
+            "correct": 18,
+            "n": 33
+          },
+          {
+            "group": "ESCA",
+            "accuracy": 0.065,
+            "correct": 2,
+            "n": 31
+          },
+          {
+            "group": "STAD",
+            "accuracy": 0.367,
+            "correct": 11,
+            "n": 30
+          },
+          {
+            "group": "GLIOMA",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 29
+          },
+          {
+            "group": "LUSC",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 27
+          },
+          {
+            "group": "UCEC",
+            "accuracy": 0.75,
+            "correct": 18,
+            "n": 24
+          },
+          {
+            "group": "KDNY",
+            "accuracy": 0.739,
+            "correct": 17,
+            "n": 23
+          },
+          {
+            "group": "LIHC",
+            "accuracy": 0.391,
+            "correct": 9,
+            "n": 23
+          },
+          {
+            "group": "DLBC",
+            "accuracy": 0.5,
+            "correct": 9,
+            "n": 18
+          },
+          {
+            "group": "MESO",
+            "accuracy": 0.353,
+            "correct": 6,
+            "n": 17
+          },
+          {
+            "group": "KIRC",
+            "accuracy": 0.727,
+            "correct": 8,
+            "n": 11
+          },
+          {
+            "group": "THCA",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 11
+          },
+          {
+            "group": "CHOL",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 10
+          },
+          {
+            "group": "CESC",
+            "accuracy": 0.5,
+            "correct": 4,
+            "n": 8
+          },
+          {
+            "group": "PRAD",
+            "accuracy": 0.667,
+            "correct": 4,
+            "n": 6
+          },
+          {
+            "group": "ACC",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 1
+          },
+          {
+            "group": "UVM",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 1
+          }
+        ]
+      },
+      "ensemble": {
+        "overall": {
+          "n": 827,
+          "accuracy": 0.4280532043530834,
+          "top3_accuracy": 0.6130592503022975
+        },
+        "by_group": [
+          {
+            "group": "LUAD",
+            "accuracy": 0.278,
+            "correct": 22,
+            "n": 79
+          },
+          {
+            "group": "SARC",
+            "accuracy": 0.304,
+            "correct": 21,
+            "n": 69
+          },
+          {
+            "group": "COLO",
+            "accuracy": 0.55,
+            "correct": 33,
+            "n": 60
+          },
+          {
+            "group": "SKCM",
+            "accuracy": 0.86,
+            "correct": 49,
+            "n": 57
+          },
+          {
+            "group": "BRCA",
+            "accuracy": 0.571,
+            "correct": 32,
+            "n": 56
+          },
+          {
+            "group": "PAAD",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 49
+          },
+          {
+            "group": "OV",
+            "accuracy": 0.167,
+            "correct": 8,
+            "n": 48
+          },
+          {
+            "group": "LUNG",
+            "accuracy": 0.135,
+            "correct": 5,
+            "n": 37
+          },
+          {
+            "group": "BLCA",
+            "accuracy": 0.886,
+            "correct": 31,
+            "n": 35
+          },
+          {
+            "group": "GBM",
+            "accuracy": 0.471,
+            "correct": 16,
+            "n": 34
+          },
+          {
+            "group": "HNSC",
+            "accuracy": 0.03,
+            "correct": 1,
+            "n": 33
+          },
+          {
+            "group": "ESCA",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 31
+          },
+          {
+            "group": "STAD",
+            "accuracy": 0.5,
+            "correct": 15,
+            "n": 30
+          },
+          {
+            "group": "GLIOMA",
+            "accuracy": 0.414,
+            "correct": 12,
+            "n": 29
+          },
+          {
+            "group": "LUSC",
+            "accuracy": 0.185,
+            "correct": 5,
+            "n": 27
+          },
+          {
+            "group": "UCEC",
+            "accuracy": 0.917,
+            "correct": 22,
+            "n": 24
+          },
+          {
+            "group": "KDNY",
+            "accuracy": 0.739,
+            "correct": 17,
+            "n": 23
+          },
+          {
+            "group": "LIHC",
+            "accuracy": 0.565,
+            "correct": 13,
+            "n": 23
+          },
+          {
+            "group": "DLBC",
+            "accuracy": 1.0,
+            "correct": 18,
+            "n": 18
+          },
+          {
+            "group": "MESO",
+            "accuracy": 0.882,
+            "correct": 15,
+            "n": 17
+          },
+          {
+            "group": "KIRC",
+            "accuracy": 0.727,
+            "correct": 8,
+            "n": 11
+          },
+          {
+            "group": "THCA",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 11
+          },
+          {
+            "group": "CHOL",
+            "accuracy": 0.1,
+            "correct": 1,
+            "n": 10
+          },
+          {
+            "group": "CESC",
+            "accuracy": 0.875,
+            "correct": 7,
+            "n": 8
+          },
+          {
+            "group": "PRAD",
+            "accuracy": 0.5,
+            "correct": 3,
+            "n": 6
+          },
+          {
+            "group": "ACC",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 1
+          },
+          {
+            "group": "UVM",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 1
+          }
+        ],
+        "calibration": {
+          "n": 827,
+          "accuracy": 0.4280532043530834,
+          "mean_confidence": 0.6378819288652227,
+          "ece": 0.20982872451213924,
+          "brier": 0.24940100534579235,
+          "bins": [
+            {
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "n": 17,
+              "confidence": 0.16899211788439925,
+              "accuracy": 0.11764705882352941
+            },
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.30000000000000004,
+              "n": 60,
+              "confidence": 0.25710731440524,
+              "accuracy": 0.23333333333333334
+            },
+            {
+              "bin_low": 0.30000000000000004,
+              "bin_high": 0.4,
+              "n": 109,
+              "confidence": 0.3519389080677835,
+              "accuracy": 0.1743119266055046
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "n": 111,
+              "confidence": 0.4503070094013371,
+              "accuracy": 0.26126126126126126
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6000000000000001,
+              "n": 102,
+              "confidence": 0.5479164015890152,
+              "accuracy": 0.37254901960784315
+            },
+            {
+              "bin_low": 0.6000000000000001,
+              "bin_high": 0.7000000000000001,
+              "n": 75,
+              "confidence": 0.6492590781191278,
+              "accuracy": 0.36
+            },
+            {
+              "bin_low": 0.7000000000000001,
+              "bin_high": 0.8,
+              "n": 79,
+              "confidence": 0.7470483022453114,
+              "accuracy": 0.4810126582278481
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "n": 75,
+              "confidence": 0.8515598423652165,
+              "accuracy": 0.52
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "n": 199,
+              "confidence": 0.9719493638415486,
+              "accuracy": 0.7437185929648241
+            }
+          ]
+        },
+        "selective": {
+          "error_detection_auroc": 0.7460195172059578,
+          "by_coverage": [
+            {
+              "coverage": 0.5006045949214026,
+              "n_answered": 414,
+              "accuracy": 0.5990338164251208,
+              "min_confidence": 0.6198507843430283
+            },
+            {
+              "coverage": 0.599758162031439,
+              "n_answered": 496,
+              "accuracy": 0.5625,
+              "min_confidence": 0.5318520811272963
+            },
+            {
+              "coverage": 0.7001209189842805,
+              "n_answered": 579,
+              "accuracy": 0.5284974093264249,
+              "min_confidence": 0.4573150685293082
+            },
+            {
+              "coverage": 0.8004836759371221,
+              "n_answered": 662,
+              "accuracy": 0.4879154078549849,
+              "min_confidence": 0.3791278768005975
+            },
+            {
+              "coverage": 0.8996372430471584,
+              "n_answered": 744,
+              "accuracy": 0.45026881720430106,
+              "min_confidence": 0.3080964345567966
+            },
+            {
+              "coverage": 1.0,
+              "n_answered": 827,
+              "accuracy": 0.4280532043530834,
+              "min_confidence": 0.13787487176922972
+            }
+          ],
+          "by_threshold": [
+            {
+              "threshold": 0.5,
+              "coverage": 0.6408706166868199,
+              "n_answered": 530,
+              "accuracy": 0.5471698113207547
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.4268440145102781,
+              "n_answered": 353,
+              "accuracy": 0.6373937677053825
+            },
+            {
+              "threshold": 0.8,
+              "coverage": 0.3313180169286578,
+              "n_answered": 274,
+              "accuracy": 0.6824817518248175
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.24062877871825877,
+              "n_answered": 199,
+              "accuracy": 0.7437185929648241
+            }
+          ]
+        }
+      }
+    },
+    "paired_tests": {
+      "base_vs_lr_mix": {
+        "only_first_correct": 79,
+        "only_second_correct": 38,
+        "p_value": 0.00018930262668768563
+      },
+      "base_vs_ensemble": {
+        "only_first_correct": 74,
+        "only_second_correct": 44,
+        "p_value": 0.007330019969069091
+      },
+      "lr_mix_vs_lgbm_mix": {
+        "only_first_correct": 89,
+        "only_second_correct": 70,
+        "p_value": 0.1532149467601327
+      }
+    }
+  }
+}

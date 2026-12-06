@@ -576,6 +576,8 @@ def main():
             st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 
         fig_pairs = [
+            ("extra_cohorts_overview.png", "Stage 11: Grand 6-cohort benchmark & PCAWG non-TCGA international cohorts"),
+            ("ccle_cell_lines_breakdown.png", "Stage 11: CCLE pure cancer cell lines (0% normal tissue) stress test"),
             ("external_metastases_comparison.png", "Stage 9: Primary tumours vs independent metastases (LogReg & LightGBM)"),
             ("pog570_by_site_and_purity.png", "Stage 9: Blind POG570 replication — biopsy site & real tumour purity"),
             ("ensemble_comparison.png", "Stage 10: Single models vs Ensemble (LogReg + LightGBM)"),
