@@ -18,6 +18,7 @@ About 3–5% of cancer patients present with metastases whose primary site canno
 - **Independent cohorts**, no retraining: 90.8% accuracy (top-3 99.3%) on CPTAC-3 primary tumours from other hospitals; 65.7% (top-3 81%) on MET500 metastases, where the main failure is reading the organ the biopsy came from.
 - Adding GTEx normal tissues as background classes does **not** fix that (MET500 66.4% → 62.9%), and the notebook explains why (in a multinomial model, the LIHC-vs-BRCA comparison ignores the background class).
 - **Training on tumour + normal-tissue mixtures helps on both metastasis cohorts and both model families:** on a brand-new blind metastasis cohort (**POG570**, BC Cancer, 380 metastases), validation-tuned mixtures lift Logistic Regression from **61.3% → 77.6%** (liver metastases 44.1% → 74.9%, liver mets called LIHC 89 → 24, exact McNemar p = 6.4·10⁻¹⁴) and lift LightGBM from **63.2% → 74.5%** (p = 1.8·10⁻⁸), while LightGBM + tuned mixtures also achieves the best scores on **MET500** (**71.6%**, top-3 83.3%, p = 0.0003 vs baseline) and **CPTAC-3** (**95.9%**, up from 89.4%).
+- **Selective prediction (abstention) & calibration:** blending `LogReg + tuned mix` and `LightGBM + tuned mix` (`w = 0.8` chosen on validation log-loss) reaches **97.2%** on TCGA test and **78.2%** on blind POG570; abstaining when top-1 confidence is below **0.80** lifts accuracy to **89.1%** on MET500 and **91.2%** on POG570 (~60% coverage), and at **≥ 0.90** reaches **90.7%** / **94.0%** (error-detection AUROC 0.84 / 0.82).
 - Found and fixed a data trap: ~3,000 genes are missing only in certain sequencing batches, so imputing them would let the model recognise the batch instead of the tumour.
 
 ## Results
@@ -204,6 +205,26 @@ Three follow-up questions remained after stage 8 (`src/tune_mixtures.py`): (1) c
 
 Explanations in Russian: [`notebooks/06_mixture_tuning_and_pog570.ipynb`](notebooks/06_mixture_tuning_and_pog570.ipynb).
 
+## Ensemble, probability calibration, and abstention (selective prediction)
+
+In clinical CUP, knowing **when not to guess** on a low-purity or ambiguous biopsy is as important as top-1 accuracy (`src/ensemble.py`). We blended `LogReg + tuned mix` and `LightGBM + tuned mix` (`p = w·p_LR + (1 − w)·p_LGBM`) and fitted temperature scaling `T` **strictly on the validation mixture pool** by minimising log-loss (`w = 0.80`, `T = 1.061`), then scored once across all five cohorts:
+
+| Cohort | LogReg tuned | LightGBM tuned | Ensemble (`w=0.8`) | Error-detection AUROC | Accuracy at `conf ≥ 0.80` (coverage) | Accuracy at `conf ≥ 0.90` (coverage) | ECE (raw → T-scaled) |
+|---|---|---|---|---|---|---|---|
+| TCGA test (`n=1,452`) | 0.970 | 0.965 | **0.972** | 0.929 | 0.986 (95.1%) | 0.990 (92.7%) | 0.010 → 0.009 |
+| CPTAC-3 (`n=1,266`) | 0.918 | **0.959** | 0.926 | 0.880 | 0.979 (87.1%) | 0.981 (80.6%) | 0.016 → 0.023 |
+| MET500 (`n=437`) | 0.680 | **0.716** | 0.689 | **0.837** | **0.891** (60.9%) | **0.907** (51.5%) | 0.112 → 0.099 |
+| POG570 (`n=380`, blind) | 0.776 | 0.745 | **0.782** | **0.823** | **0.912** (60.0%) | **0.940** (52.6%) | 0.051 → 0.051 |
+
+![Validation ensemble weight and cohort comparison](results/figures/ensemble_comparison.png)
+
+![Selective prediction and confidence calibration](results/figures/selective_prediction_and_calibration.png)
+
+- **Confidence cleanly separates right from wrong answers** (AUROC **0.84** on MET500, **0.82** on POG570): abstaining on the ~40% least confident biopsies lifts real-world metastasis accuracy to **89–91%**, and above 0.90 confidence the model is right **91–94%** of the time on both independent metastasis cohorts.
+- **Calibration is honest on POG570 (`ECE = 0.051`)** and mildly overconfident on MET500 (`ECE = 0.112 → 0.099` after validation temperature scaling), reflecting MET500's mixed exome-capture/poly-A libraries.
+
+Explanations in Russian: [`notebooks/07_ensemble_and_abstention.ipynb`](notebooks/07_ensemble_and_abstention.ipynb).
+
 ## A data trap: platform-dependent missing genes
 
 The first version dropped every gene with any missing value and lost about 4,000 genes, including well-known markers. A closer look showed two different groups:
@@ -246,6 +267,7 @@ python -m src.external          # CPTAC-3 and MET500 (downloads ~950 MB)
 python -m src.background        # GTEx background-class experiment (downloads ~670 MB)
 python -m src.mixtures          # tumour/normal mixture augmentation
 python -m src.tune_mixtures     # validation tuning, LightGBM, and POG570 (~34 MB download)
+python -m src.ensemble          # LogReg + LightGBM ensemble, calibration, and abstention
 python -m pytest -q tests
 streamlit run app.py            # interactive local demo app
 ```
@@ -295,6 +317,7 @@ src/external.py     independent cohorts: gene-id mapping, per-sample quantile no
 src/background.py   GTEx normal tissues as background classes, compared on all cohorts
 src/mixtures.py     training on tumour/normal mixtures, synthetic check, paired test on MET500
 src/tune_mixtures.py validation tuning of mixtures, LightGBM comparison, blind POG570 cohort
+src/ensemble.py     LogReg + LightGBM ensemble, temperature scaling, selective prediction
 src/predict.py      one tumour: true type, top-3 guesses, genes behind the answer
 app.py              interactive Streamlit demo (explore TCGA tumours, upload CSV/TSV, benchmarks)
 notebooks/          exploration with explanations

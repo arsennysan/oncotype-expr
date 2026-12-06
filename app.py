@@ -295,6 +295,8 @@ def main():
         fig_pairs = [
             ("external_metastases_comparison.png", "Primary tumours vs independent metastases (LogReg & LightGBM)"),
             ("pog570_by_site_and_purity.png", "Blind POG570 replication: biopsy site & real tumour purity"),
+            ("ensemble_comparison.png", "Stage 10: Single models vs Ensemble (LogReg + LightGBM)"),
+            ("selective_prediction_and_calibration.png", "Stage 10: Selective prediction (abstention) & calibration"),
             ("confusion_matrix.png", "TCGA test confusion matrix (32 cancer types)"),
             ("umap_cancer_types.png", "UMAP of TCGA primary tumours"),
         ]
