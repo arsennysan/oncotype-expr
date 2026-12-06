@@ -18,6 +18,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
+from src.external import quantile_to_reference
 from src.interpret import KNOWN_MARKERS, class_contributions
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -90,6 +91,55 @@ def describe(sample: str, split: str, truth: str, pipe, x: np.ndarray, genes: np
             note = "  (known marker)" if row.known_marker else ""
             lines.append(f"  {row.gene:12s} {row.push:+6.2f}   {row.z:+5.1f} SD{note}")
     return "\n".join(lines)
+
+
+def parse_expression_table(df: pd.DataFrame, model_genes: np.ndarray) -> pd.DataFrame:
+    """Normalise an uploaded expression table into a `samples x genes` float32 DataFrame.
+    Supports either:
+      - tall format: first column is gene symbols, remaining numeric columns are samples;
+      - wide format: columns are gene symbols, rows are samples (optional first ID column)."""
+    gene_set = set(map(str, model_genes))
+    col_hits = sum(str(c).strip() in gene_set for c in df.columns)
+    first_col = df.iloc[:, 0].astype(str).str.strip() if df.shape[1] >= 2 else pd.Series(dtype=str)
+    row_hits = int(first_col.isin(gene_set).sum()) if len(first_col) else 0
+
+    if row_hits > col_hits and row_hits > 0:
+        body = df.iloc[:, 1:].apply(pd.to_numeric, errors="coerce")
+        body.index = first_col
+        body = body[~body.index.duplicated(keep="first")]
+        out = body.T
+        out.index = [str(i) for i in out.index]
+    elif col_hits > 0:
+        out = df.copy()
+        if str(out.columns[0]).strip() not in gene_set and not pd.api.types.is_numeric_dtype(out.iloc[:, 0]):
+            out = out.set_index(out.columns[0])
+            out.index = out.index.astype(str)
+        else:
+            out.index = [f"sample_{i + 1}" for i in range(len(out))]
+        out.columns = [str(c).strip() for c in out.columns]
+        out = out.apply(pd.to_numeric, errors="coerce")
+    else:
+        raise ValueError("No gene symbols matched the model's gene list. Expected HGNC symbols such as ALB, MLANA, ESR1.")
+
+    return out.astype(np.float32)
+
+
+def prepare_external_vector(
+    sample_values: pd.Series,
+    genes: np.ndarray,
+    ref_profile: np.ndarray | None = None,
+) -> tuple[np.ndarray, int]:
+    """Align one sample to `genes` (missing -> NaN) and optionally quantile-normalise
+    the present genes to `ref_profile` (the mean sorted TCGA training profile)."""
+    x = sample_values.reindex(genes).to_numpy(dtype=np.float32, copy=True)
+    ok = ~np.isnan(x)
+    n_present = int(ok.sum())
+    if n_present == 0:
+        raise ValueError("Sample has zero non-missing values among the model's genes.")
+    if ref_profile is not None:
+        x_norm = quantile_to_reference(x[ok].reshape(1, -1), ref_profile)[0]
+        x[ok] = x_norm
+    return x, n_present
 
 
 def load_model():

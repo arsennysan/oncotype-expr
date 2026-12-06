@@ -11,3 +11,4 @@ nbformat
 nbclient
 ipykernel
 openpyxl
+streamlit

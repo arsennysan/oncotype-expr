@@ -7,7 +7,7 @@
 
 About 3–5% of cancer patients present with metastases whose primary site cannot be found ("cancer of unknown primary"). Gene-expression classifiers are one way to suggest the tissue of origin. This project builds such a classifier on public TCGA data and focuses on doing it honestly: no information from the test set leaks into training, the metrics hold up under class imbalance, and the errors are explained biologically.
 
-> **Status:** stages 0–9 done: data, exploration, models, SHAP interpretation, robustness checks, external validation on independent cohorts (CPTAC-3, MET500, and blind replication on POG570), normal-tissue background experiment (negative), and validation-tuned tumour/normal mixture augmentation for both Logistic Regression and LightGBM (positive). See [Roadmap](#roadmap).
+> **Status:** complete (all roadmap items done): data, exploration, models, SHAP interpretation, robustness checks, external validation on CPTAC-3, MET500, and blind POG570, normal-tissue background experiment (negative), validation-tuned tumour/normal mixture augmentation for Logistic Regression and LightGBM (positive), and an interactive Streamlit demo app. See [Roadmap](#roadmap).
 
 **Highlights**
 
@@ -247,6 +247,7 @@ python -m src.background        # GTEx background-class experiment (downloads ~6
 python -m src.mixtures          # tumour/normal mixture augmentation
 python -m src.tune_mixtures     # validation tuning, LightGBM, and POG570 (~34 MB download)
 python -m pytest -q tests
+streamlit run app.py            # interactive local demo app
 ```
 
 ## Ask the model about one tumour
@@ -295,6 +296,7 @@ src/background.py   GTEx normal tissues as background classes, compared on all c
 src/mixtures.py     training on tumour/normal mixtures, synthetic check, paired test on MET500
 src/tune_mixtures.py validation tuning of mixtures, LightGBM comparison, blind POG570 cohort
 src/predict.py      one tumour: true type, top-3 guesses, genes behind the answer
+app.py              interactive Streamlit demo (explore TCGA tumours, upload CSV/TSV, benchmarks)
 notebooks/          exploration with explanations
 results/            metrics.json, per-class report, figures
 tests/              unit tests on synthetic data, run by GitHub Actions
@@ -312,7 +314,7 @@ tests/              unit tests on synthetic data, run by GitHub Actions
 - [x] Normal-tissue background class (did not help on metastases)
 - [x] Tumour + normal-tissue mixture augmentation (MET500 +3 points, p = 0.049)
 - [x] Tune the mixing on validation data; try it with LightGBM and other metastasis cohorts (POG570: LogReg 61.3% → 77.6%, p = 6.4·10⁻¹⁴; LightGBM MET500 71.6%, CPTAC-3 95.9%)
-- [ ] Small demo app
+- [x] Small demo app (`streamlit run app.py`)
 
 ## Limitations
 

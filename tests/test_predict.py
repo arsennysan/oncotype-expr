@@ -1,8 +1,10 @@
 """Tests for the single-tumour report on a synthetic two-marker model."""
 import numpy as np
+import pandas as pd
+import pytest
 
 from src.models import logistic_pipeline
-from src.predict import describe, explain, top_guesses
+from src.predict import describe, explain, parse_expression_table, prepare_external_vector, top_guesses
 
 
 def fitted_model():
@@ -38,3 +40,32 @@ def test_describe_reports_the_true_type_and_the_verdict():
     # Claiming the wrong truth flips the verdict and adds an explanation for the claimed type.
     text = describe("S1", "test", "LIHC", model, X[i], genes, n_genes=3)
     assert "WRONG" in text and "towards LIHC" in text
+
+
+def test_parse_expression_table_handles_tall_wide_and_rejects_unknown():
+    genes = np.array(["ALB", "TG", "MLANA"])
+    tall = pd.DataFrame({"gene": ["ALB", "TG", "UNKNOWN"], "tumour_A": [10.0, 2.0, 5.0]})
+    out_tall = parse_expression_table(tall, genes)
+    assert list(out_tall.index) == ["tumour_A"] and out_tall.loc["tumour_A", "ALB"] == 10.0
+
+    wide = pd.DataFrame({"sample_id": ["S1", "S2"], "ALB": [9.0, 1.0], "MLANA": [0.5, 8.0]})
+    out_wide = parse_expression_table(wide, genes)
+    assert list(out_wide.index) == ["S1", "S2"] and out_wide.loc["S2", "MLANA"] == 8.0
+
+    with pytest.raises(ValueError, match="No gene symbols matched"):
+        parse_expression_table(pd.DataFrame({"foo": ["X1"], "bar": [1.0]}), genes)
+
+
+def test_prepare_external_vector_aligns_and_quantile_normalises():
+    genes = np.array(["ALB", "TG", "MLANA", "ESR1"])
+    sample = pd.Series({"ALB": 500.0, "TG": 10.0, "MLANA": 100.0})
+    ref = np.array([0.0, 4.0, 8.0, 12.0], dtype=np.float32)
+
+    raw, n_present = prepare_external_vector(sample, genes, ref_profile=None)
+    assert n_present == 3 and np.isnan(raw[3]) and raw[0] == 500.0
+
+    norm, n_present2 = prepare_external_vector(sample, genes, ref_profile=ref)
+    assert n_present2 == 3 and np.isnan(norm[3])
+    # Rank order preserved (TG < MLANA < ALB) and mapped onto the reference scale [0, 12].
+    assert norm[1] < norm[2] < norm[0] and np.isclose(norm[1], 0.0) and np.isclose(norm[0], 12.0)
+
