@@ -4,7 +4,14 @@ import pandas as pd
 import pytest
 
 from src.models import logistic_pipeline
-from src.predict import describe, explain, parse_expression_table, prepare_external_vector, top_guesses
+from src.predict import (
+    describe,
+    explain,
+    parse_expression_table,
+    predict_with_abstention,
+    prepare_external_vector,
+    top_guesses,
+)
 
 
 def fitted_model():
@@ -68,4 +75,14 @@ def test_prepare_external_vector_aligns_and_quantile_normalises():
     assert n_present2 == 3 and np.isnan(norm[3])
     # Rank order preserved (TG < MLANA < ALB) and mapped onto the reference scale [0, 12].
     assert norm[1] < norm[2] < norm[0] and np.isclose(norm[1], 0.0) and np.isclose(norm[0], 12.0)
+
+
+def test_predict_with_abstention_flags_low_confidence():
+    classes = np.array(["BRCA", "LIHC", "LUAD"])
+    out_abstain = predict_with_abstention(np.array([0.62, 0.28, 0.10]), classes, threshold=0.80)
+    assert out_abstain["prediction"] == "BRCA" and out_abstain["abstained"] is True
+
+    out_call = predict_with_abstention(np.array([0.91, 0.06, 0.03]), classes, threshold=0.80)
+    assert out_call["prediction"] == "BRCA" and out_call["abstained"] is False
+
 

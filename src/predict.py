@@ -52,6 +52,14 @@ def top_guesses(proba: np.ndarray, classes: np.ndarray, k: int = 3) -> list[tupl
     return [(str(classes[i]), float(proba[i])) for i in order]
 
 
+def predict_with_abstention(proba: np.ndarray, classes: np.ndarray, threshold: float = 0.0) -> dict:
+    """Return top prediction, confidence, and whether the model abstains (`confidence < threshold`)."""
+    idx = int(np.argmax(proba))
+    conf = float(proba[idx])
+    pred = str(classes[idx])
+    return {"prediction": pred, "confidence": conf, "abstained": bool(conf < threshold), "threshold": float(threshold)}
+
+
 def explain(pipe, x: np.ndarray, genes: np.ndarray, cancer_type: str, n: int = 8) -> pd.DataFrame:
     """Genes that pushed one sample's score towards `cancer_type` the most.
     push = coefficient x standardised expression (exact SHAP value for this model);
